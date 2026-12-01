@@ -1,33 +1,32 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="aurora">
-  <title>Midnight Distortion Studio — Analog Horror \&amp; Portrait Melt Lab</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700\&family=Plus+Jakarta+Sans:wght@400;500;600;700\&family=Geist+Mono:wght@400;500;600\&display=swap" rel="stylesheet">
+  <title>Midnight Distortion Studio — Analog Horror &amp; Portrait Melt Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
 
-&#x20;     /\* Page and surfaces: deep oceanic slate steps (Aurora) \*/
+      /* Page and surfaces: deep oceanic slate steps (Aurora) */
       --background: #0c1214;
       --surface-container-low: #111a1e;
       --surface-container: #152024;
       --surface-container-high: #1c2a30;
 
-      /\* Text \*/
+      /* Text */
       --on-surface: #edf3f5;
       --on-surface-variant: #94a8b0;
 
-      /\* Borders \*/
+      /* Borders */
       --outline: #38515c;
       --outline-variant: #213138;
 
-      /\* Accents \*/
+      /* Accents */
       --primary: #63c7d6;
       --on-primary: #081214;
       --primary-container: #163840;
@@ -37,24 +36,24 @@
       --error: #f27474;
       --on-error: #1a0606;
 
-      /\* Data series \*/
+      /* Data series */
       --data-1: #63c7d6;
       --data-2: #87d69b;
       --data-3: #e8b954;
       --data-4: #f08c70;
       --data-context: #415861;
 
-      /\* Fonts \*/
+      /* Fonts */
       --font-headline: 'Instrument Sans', sans-serif;
       --font-body: 'Plus Jakarta Sans', sans-serif;
       --font-label: 'Geist Mono', monospace;
 
-      /\* Shape \*/
+      /* Shape */
       --rounded: 0.5rem;
       --rounded-lg: 0.75rem;
       --rounded-full: 9999px;
 
-      /\* Style effects \*/
+      /* Style effects */
       --hairline: 1px solid var(--outline-variant);
       --hairline-strong: 1px solid var(--outline);
       --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
@@ -73,19 +72,19 @@
       --error-border: color-mix(in srgb, var(--error) 40%, transparent);
       --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
 
-      /\* Shared foundation tokens \*/
+      /* Shared foundation tokens */
       --positive: var(--tertiary);
       --warning: var(--data-3);
       --focus: var(--primary);
 
-      /\* Type scale (Focused Tool) \*/
+      /* Type scale (Focused Tool) */
       --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
       --headline-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
       --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
-      /\* Spacing scale (4pt base) \*/
+      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -93,7 +92,7 @@
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
 
-      /\* Motion \*/
+      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
@@ -101,8 +100,8 @@
       --dur-long: 420ms;
     }
 
-    /\* Base reset \*/
-    \*, \*::before, \*::after { box-sizing: border-box; }
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
       margin: 0;
@@ -127,15 +126,15 @@
       display: grid;
       gap: var(--space-lg);
     }
-    .app-shell \* { min-width: 0; }
+    .app-shell * { min-width: 0; }
 
-    /\* Focus rings \*/
+    /* Focus rings */
     :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
-    /\* Studio Header \*/
+    /* Studio Header */
     .studio-header {
       display: flex;
       flex-wrap: wrap;
@@ -172,7 +171,7 @@
       gap: var(--space-sm);
     }
 
-    /\* Buttons \& Segmented Controls \*/
+    /* Buttons & Segmented Controls */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -218,7 +217,7 @@
       color: var(--primary-container);
     }
 
-    .btn-toggle\[aria-pressed="true"] {
+    .btn-toggle[aria-pressed="true"] {
       background-color: var(--primary-container);
       border-color: var(--primary);
       color: var(--on-primary-container);
@@ -249,12 +248,12 @@
     .seg-btn:hover {
       color: var(--on-surface);
     }
-    .seg-btn\[aria-pressed="true"] {
+    .seg-btn[aria-pressed="true"] {
       background: var(--surface-container-high);
       color: var(--primary);
     }
 
-    /\* Main Workspace Layout \*/
+    /* Main Workspace Layout */
     .studio-workspace {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 360px;
@@ -272,7 +271,7 @@
       gap: var(--space-md);
     }
 
-    /\* Panels \*/
+    /* Panels */
     .panel {
       background: var(--surface-container);
       border: var(--hairline);
@@ -280,7 +279,7 @@
       padding: var(--space-md);
     }
 
-    /\* Source \& Preset Strip \*/
+    /* Source & Preset Strip */
     .source-preset-bar {
       display: grid;
       gap: var(--space-md);
@@ -329,7 +328,7 @@
       border-color: var(--outline);
       color: var(--on-surface);
     }
-    .sample-chip\[aria-pressed="true"] {
+    .sample-chip[aria-pressed="true"] {
       border-color: var(--primary);
       background-color: var(--cyan-tint);
       color: var(--primary);
@@ -401,13 +400,13 @@
       border-color: var(--outline);
       color: var(--on-surface);
     }
-    .preset-btn\[aria-pressed="true"] {
+    .preset-btn[aria-pressed="true"] {
       border-color: var(--primary);
       background-color: var(--cyan-tint);
       color: var(--primary);
     }
 
-    /\* Canvas Stage Well \*/
+    /* Canvas Stage Well */
     .canvas-well {
       position: relative;
       min-height: 540px;
@@ -450,7 +449,7 @@
       touch-action: none;
     }
 
-    /\* Draggable Split-Wipe Divider \*/
+    /* Draggable Split-Wipe Divider */
     .split-divider {
       position: absolute;
       top: 0;
@@ -477,7 +476,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
     }
 
-    /\* Lockscreen Simulation Overlay \*/
+    /* Lockscreen Simulation Overlay */
     .lockscreen-overlay {
       position: absolute;
       inset: 0;
@@ -540,7 +539,7 @@
       color: #fff;
     }
 
-    /\* Drag \& Drop Visual Scrim \*/
+    /* Drag & Drop Visual Scrim */
     .drop-overlay {
       position: absolute;
       inset: 0;
@@ -559,7 +558,7 @@
       display: flex;
     }
 
-    /\* Status Bar Under Stage \*/
+    /* Status Bar Under Stage */
     .stage-status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -592,7 +591,7 @@
       background: var(--tertiary);
     }
 
-    /\* Sidebar Controls Column \*/
+    /* Sidebar Controls Column */
     .controls-column {
       display: grid;
       gap: var(--space-md);
@@ -622,7 +621,7 @@
       color: var(--on-surface);
     }
 
-    /\* Brush Mode Grid \*/
+    /* Brush Mode Grid */
     .brush-mode-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -650,13 +649,13 @@
       border-color: var(--outline);
       color: var(--on-surface);
     }
-    .tool-btn\[aria-pressed="true"] {
+    .tool-btn[aria-pressed="true"] {
       border-color: var(--primary);
       background-color: var(--cyan-tint);
       color: var(--primary);
     }
 
-    /\* Parametric Sliders \*/
+    /* Parametric Sliders */
     .slider-list {
       display: grid;
       gap: var(--space-sm);
@@ -678,7 +677,7 @@
       color: var(--primary);
     }
 
-    input\[type="range"] {
+    input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
@@ -689,7 +688,7 @@
       cursor: pointer;
       margin: 4px 0;
     }
-    input\[type="range"]::-webkit-slider-thumb {
+    input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 16px;
@@ -700,17 +699,16 @@
       cursor: pointer;
       transition: transform var(--dur-micro) var(--ease-out);
     }
-    input\[type="range"]::-webkit-slider-thumb:hover {
+    input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.2);
     }
 
-    /\* Utilities \*/
+    /* Utilities */
     .icon-sm {
       width: 16px;
       height: 16px;
     }
-
-</style>
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -736,7 +734,7 @@
       </div>
     </header>
 
-&#x20;   <div class="studio-workspace">
+    <div class="studio-workspace">
       <!-- Main Stage -->
       <section class="stage-column" aria-label="Distortion viewport">
         <div class="panel source-preset-bar">
@@ -758,7 +756,7 @@
             </div>
 
             <div class="upload-btn-wrap">
-              <input type="file" id="file-upload" class="upload-input" accept="image/\*" onchange="handleImageUpload(event)">
+              <input type="file" id="file-upload" class="upload-input" accept="image/*" onchange="handleImageUpload(event)">
               <label class="upload-label" for="file-upload">
                 <i data-lucide="upload" class="icon-sm" aria-hidden="true"></i>
                 <span>Upload Custom Photo</span>
@@ -768,12 +766,12 @@
 
           <div class="preset-row" role="group" aria-label="Aesthetic presets">
             <span class="section-kicker">Presets</span>
-            <button type="button" class="preset-btn" data-preset="midnight\_melt" aria-pressed="true" onclick="applyPreset('midnight\_melt')">Midnight Melt</button>
-            <button type="button" class="preset-btn" data-preset="uncanny\_porcelain" aria-pressed="false" onclick="applyPreset('uncanny\_porcelain')">Uncanny Porcelain</button>
-            <button type="button" class="preset-btn" data-preset="datamosh\_drift" aria-pressed="false" onclick="applyPreset('datamosh\_drift')">Datamosh Drift</button>
-            <button type="button" class="preset-btn" data-preset="analog\_static" aria-pressed="false" onclick="applyPreset('analog\_static')">Analog Static</button>
-            <button type="button" class="preset-btn" data-preset="deep\_void" aria-pressed="false" onclick="applyPreset('deep\_void')">Deep Void</button>
-            <button type="button" class="preset-btn" data-preset="clean\_reset" aria-pressed="false" onclick="applyPreset('clean\_reset')">Clean Reset</button>
+            <button type="button" class="preset-btn" data-preset="midnight_melt" aria-pressed="true" onclick="applyPreset('midnight_melt')">Midnight Melt</button>
+            <button type="button" class="preset-btn" data-preset="uncanny_porcelain" aria-pressed="false" onclick="applyPreset('uncanny_porcelain')">Uncanny Porcelain</button>
+            <button type="button" class="preset-btn" data-preset="datamosh_drift" aria-pressed="false" onclick="applyPreset('datamosh_drift')">Datamosh Drift</button>
+            <button type="button" class="preset-btn" data-preset="analog_static" aria-pressed="false" onclick="applyPreset('analog_static')">Analog Static</button>
+            <button type="button" class="preset-btn" data-preset="deep_void" aria-pressed="false" onclick="applyPreset('deep_void')">Deep Void</button>
+            <button type="button" class="preset-btn" data-preset="clean_reset" aria-pressed="false" onclick="applyPreset('clean_reset')">Clean Reset</button>
           </div>
         </div>
 
@@ -850,10 +848,10 @@
           </div>
         </section>
 
-        <!-- Liquefy \& Distortion -->
+        <!-- Liquefy & Distortion -->
         <section class="control-card">
           <div class="card-header">
-            <h2 class="card-title">Melt \&amp; Wave Frequency</h2>
+            <h2 class="card-title">Melt &amp; Wave Frequency</h2>
           </div>
           <div class="slider-list">
             <div class="slider-row">
@@ -880,10 +878,10 @@
           </div>
         </section>
 
-        <!-- Shading \& Void Black -->
+        <!-- Shading & Void Black -->
         <section class="control-card">
           <div class="card-header">
-            <h2 class="card-title">Tonal \&amp; Void Shading</h2>
+            <h2 class="card-title">Tonal &amp; Void Shading</h2>
           </div>
           <div class="slider-list">
             <div class="slider-row">
@@ -917,10 +915,10 @@
           </div>
         </section>
 
-        <!-- Skin \& Analog Decay -->
+        <!-- Skin & Analog Decay -->
         <section class="control-card">
           <div class="card-header">
-            <h2 class="card-title">Glitch Decay \&amp; Porcelain</h2>
+            <h2 class="card-title">Glitch Decay &amp; Porcelain</h2>
           </div>
           <div class="slider-list">
             <div class="slider-row">
@@ -962,39 +960,38 @@
         </section>
       </aside>
     </div>
+  </div>
 
-</div>
-
-<script>
+  <script>
     'use strict';
 
     const PRESETS = {
-      midnight\_melt: {
+      midnight_melt: {
         melt: 34, freq: 32, driftAngle: 90,
         bright: 100, contrast: 120, voidThresh: 56, blackCrush: 68,
         smooth: 72, chromatic: 26, datamosh: 14, scanlines: 22, grain: 28
       },
-      uncanny\_porcelain: {
+      uncanny_porcelain: {
         melt: 14, freq: 24, driftAngle: 90,
         bright: 110, contrast: 135, voidThresh: 34, blackCrush: 36,
         smooth: 92, chromatic: 8, datamosh: 0, scanlines: 8, grain: 10
       },
-      datamosh\_drift: {
+      datamosh_drift: {
         melt: 58, freq: 52, driftAngle: 45,
         bright: 95, contrast: 140, voidThresh: 62, blackCrush: 74,
         smooth: 35, chromatic: 64, datamosh: 68, scanlines: 38, grain: 46
       },
-      analog\_static: {
+      analog_static: {
         melt: 22, freq: 44, driftAngle: 180,
         bright: 90, contrast: 110, voidThresh: 48, blackCrush: 54,
         smooth: 45, chromatic: 42, datamosh: 30, scanlines: 70, grain: 65
       },
-      deep\_void: {
+      deep_void: {
         melt: 45, freq: 28, driftAngle: 90,
         bright: 85, contrast: 170, voidThresh: 80, blackCrush: 90,
         smooth: 80, chromatic: 18, datamosh: 8, scanlines: 15, grain: 24
       },
-      clean\_reset: {
+      clean_reset: {
         melt: 0, freq: 30, driftAngle: 90,
         bright: 100, contrast: 100, voidThresh: 0, blackCrush: 0,
         smooth: 0, chromatic: 0, datamosh: 0, scanlines: 0, grain: 0
@@ -1002,15 +999,15 @@
     };
 
     let appState = {
-      presetId: 'midnight\_melt',
+      presetId: 'midnight_melt',
       compareMode: 'distorted',
       splitRatio: 0.5,
       lockscreenOverlay: false,
       brushMode: 'push',
       brushRadius: 52,
       brushStrength: 68,
-      params: Object.assign({}, PRESETS.midnight\_melt),
-      strokes: \[]
+      params: Object.assign({}, PRESETS.midnight_melt),
+      strokes: []
     };
 
     let baseCanvas = document.createElement('canvas');
@@ -1046,15 +1043,15 @@
 
       baseCtx.fillStyle = grad;
       baseCtx.beginPath();
-      baseCtx.ellipse(320, 390, 150, 210, 0, 0, Math.PI \* 2);
+      baseCtx.ellipse(320, 390, 150, 210, 0, 0, Math.PI * 2);
       baseCtx.fill();
 
       // Eye hollows and mouth
       baseCtx.fillStyle = '#060809';
       baseCtx.beginPath();
-      baseCtx.ellipse(270, 360, 20, 14, 0, 0, Math.PI \* 2);
-      baseCtx.ellipse(370, 360, 20, 14, 0, 0, Math.PI \* 2);
-      baseCtx.ellipse(320, 470, 26, 8, 0, 0, Math.PI \* 2);
+      baseCtx.ellipse(270, 360, 20, 14, 0, 0, Math.PI * 2);
+      baseCtx.ellipse(370, 360, 20, 14, 0, 0, Math.PI * 2);
+      baseCtx.ellipse(320, 470, 26, 8, 0, 0, Math.PI * 2);
       baseCtx.fill();
 
       resetDisplacement();
@@ -1062,9 +1059,9 @@
     }
 
     function resetDisplacement() {
-      dispX = new Float32Array(stageCanvas.width \* stageCanvas.height);
-      dispY = new Float32Array(stageCanvas.width \* stageCanvas.height);
-      appState.strokes = \[];
+      dispX = new Float32Array(stageCanvas.width * stageCanvas.height);
+      dispY = new Float32Array(stageCanvas.width * stageCanvas.height);
+      appState.strokes = [];
     }
 
     function resetBrushStrokes() {
@@ -1074,9 +1071,9 @@
     }
 
     function applyPreset(id) {
-      if (!PRESETS\[id]) return;
+      if (!PRESETS[id]) return;
       appState.presetId = id;
-      appState.params = Object.assign({}, PRESETS\[id]);
+      appState.params = Object.assign({}, PRESETS[id]);
       document.querySelectorAll('.preset-btn').forEach(b => {
         b.setAttribute('aria-pressed', b.dataset.preset === id ? 'true' : 'false');
       });
@@ -1088,16 +1085,16 @@
       for (let k in appState.params) {
         const inp = document.getElementById(`param-${k}`);
         const val = document.getElementById(`val-${k}`);
-        if (inp) inp.value = appState.params\[k];
+        if (inp) inp.value = appState.params[k];
         if (val) {
           const suffix = (k === 'bright' || k === 'contrast') ? '%' : (k === 'driftAngle') ? '°' : '';
-          val.textContent = appState.params\[k] + suffix;
+          val.textContent = appState.params[k] + suffix;
         }
       }
     }
 
     function updateParam(k, val) {
-      appState.params\[k] = parseFloat(val);
+      appState.params[k] = parseFloat(val);
       const span = document.getElementById(`val-${k}`);
       if (span) {
         const suffix = (k === 'bright' || k === 'contrast') ? '%' : (k === 'driftAngle') ? '°' : '';
@@ -1137,7 +1134,7 @@
     }
 
     function handleImageUpload(e) {
-      const file = e.target.files\[0];
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
@@ -1158,17 +1155,17 @@
 
     function getCanvasPos(e) {
       const r = stageCanvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches\[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches\[0].clientY : e.clientY;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
       return {
-        x: (cx - r.left) \* (stageCanvas.width / r.width),
-        y: (cy - r.top) \* (stageCanvas.height / r.height)
+        x: (cx - r.left) * (stageCanvas.width / r.width),
+        y: (cy - r.top) * (stageCanvas.height / r.height)
       };
     }
 
     function setupStageInteraction() {
       const start = (e) => {
-        if (appState.compareMode === 'split' \&\& isNearSplit(e)) {
+        if (appState.compareMode === 'split' && isNearSplit(e)) {
           isDraggingSplit = true;
           return;
         }
@@ -1179,7 +1176,7 @@
       const move = (e) => {
         if (isDraggingSplit) {
           const r = stageCanvas.getBoundingClientRect();
-          const cx = e.touches ? e.touches\[0].clientX : e.clientX;
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
           appState.splitRatio = Math.max(0.05, Math.min(0.95, (cx - r.left) / r.width));
           updateSplitPosition();
           renderAll();
@@ -1204,8 +1201,8 @@
 
     function isNearSplit(e) {
       const r = stageCanvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches\[0].clientX : e.clientX;
-      const curX = r.left + r.width \* appState.splitRatio;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const curX = r.left + r.width * appState.splitRatio;
       return Math.abs(cx - curX) < 18;
     }
 
@@ -1216,7 +1213,7 @@
 
     function updateSplitPosition() {
       const divider = document.getElementById('split-divider');
-      divider.style.left = `${(appState.splitRatio \* 100).toFixed(1)}%`;
+      divider.style.left = `${(appState.splitRatio * 100).toFixed(1)}%`;
     }
 
     function applyBrush(p0, p1) {
@@ -1224,8 +1221,8 @@
       const h = stageCanvas.height;
       const rad = appState.brushRadius;
       const str = (appState.brushStrength / 100);
-      const dx = (p1.x - p0.x) \* str;
-      const dy = (p1.y - p0.y) \* str;
+      const dx = (p1.x - p0.x) * str;
+      const dy = (p1.y - p0.y) * str;
 
       const minX = Math.max(0, Math.floor(p1.x - rad));
       const maxX = Math.min(w - 1, Math.ceil(p1.x + rad));
@@ -1236,20 +1233,20 @@
         for (let x = minX; x <= maxX; x++) {
           const d = Math.hypot(x - p1.x, y - p1.y);
           if (d < rad) {
-            const f = Math.cos((d / rad) \* (Math.PI / 2));
-            const i = y \* w + x;
+            const f = Math.cos((d / rad) * (Math.PI / 2));
+            const i = y * w + x;
             if (appState.brushMode === 'push') {
-              dispX\[i] += dx \* f;
-              dispY\[i] += dy \* f;
+              dispX[i] += dx * f;
+              dispY[i] += dy * f;
             } else if (appState.brushMode === 'swirl') {
-              dispX\[i] += -(y - p1.y) \* 0.12 \* f \* str;
-              dispY\[i] += (x - p1.x) \* 0.12 \* f \* str;
+              dispX[i] += -(y - p1.y) * 0.12 * f * str;
+              dispY[i] += (x - p1.x) * 0.12 * f * str;
             } else if (appState.brushMode === 'pinch') {
-              dispX\[i] += (p1.x - x) \* 0.08 \* f \* str;
-              dispY\[i] += (p1.y - y) \* 0.08 \* f \* str;
+              dispX[i] += (p1.x - x) * 0.08 * f * str;
+              dispY[i] += (p1.y - y) * 0.08 * f * str;
             } else if (appState.brushMode === 'restore') {
-              dispX\[i] \*= (1 - f \* 0.3 \* str);
-              dispY\[i] \*= (1 - f \* 0.3 \* str);
+              dispX[i] *= (1 - f * 0.3 * str);
+              dispY[i] *= (1 - f * 0.3 * str);
             }
           }
         }
@@ -1277,83 +1274,83 @@
       const s = srcData.data;
       const d = outData.data;
 
-      const splitCol = Math.round(w \* appState.splitRatio);
-      const radDrift = (p.driftAngle \* Math.PI) / 180;
-      const driftX = Math.cos(radDrift) \* (p.melt \* 0.3);
-      const driftY = Math.sin(radDrift) \* (p.melt \* 0.3);
-      const freq = (p.freq / 100) \* 0.05;
-      const crushThresh = (p.blackCrush / 100) \* 120;
-      const voidThresh = (p.voidThresh / 100) \* 160;
-      const chroma = Math.round(p.chromatic \* 0.35);
+      const splitCol = Math.round(w * appState.splitRatio);
+      const radDrift = (p.driftAngle * Math.PI) / 180;
+      const driftX = Math.cos(radDrift) * (p.melt * 0.3);
+      const driftY = Math.sin(radDrift) * (p.melt * 0.3);
+      const freq = (p.freq / 100) * 0.05;
+      const crushThresh = (p.blackCrush / 100) * 120;
+      const voidThresh = (p.voidThresh / 100) * 160;
+      const chroma = Math.round(p.chromatic * 0.35);
       const mosh = p.datamosh;
 
       // Slice jitter tables
       let sliceOffset = 0;
 
       for (let y = 0; y < h; y++) {
-        const row = y \* w;
-        if (mosh > 0 \&\& (y % 16 === 0)) {
-          sliceOffset = (Math.random() - 0.5) \* (mosh \* 0.6);
+        const row = y * w;
+        if (mosh > 0 && (y % 16 === 0)) {
+          sliceOffset = (Math.random() - 0.5) * (mosh * 0.6);
         }
 
-        const wave = Math.sin(y \* freq) \* (p.melt \* 0.45);
-        const scanline = p.scanlines > 0 \&\& (y % 4 < 2) ? (1 - (p.scanlines / 220)) : 1;
+        const wave = Math.sin(y * freq) * (p.melt * 0.45);
+        const scanline = p.scanlines > 0 && (y % 4 < 2) ? (1 - (p.scanlines / 220)) : 1;
 
         for (let x = 0; x < w; x++) {
-          const idx = (row + x) \* 4;
+          const idx = (row + x) * 4;
 
           // If in Split Wipe mode and left of split, show pure original
-          if (appState.compareMode === 'split' \&\& x < splitCol) {
-            d\[idx] = s\[idx];
-            d\[idx + 1] = s\[idx + 1];
-            d\[idx + 2] = s\[idx + 2];
-            d\[idx + 3] = 255;
+          if (appState.compareMode === 'split' && x < splitCol) {
+            d[idx] = s[idx];
+            d[idx + 1] = s[idx + 1];
+            d[idx + 2] = s[idx + 2];
+            d[idx + 3] = 255;
             continue;
           }
 
-          const tx = Math.min(w - 1, Math.max(0, Math.round(x - (dispX\[row + x] + wave + driftX + sliceOffset))));
-          const ty = Math.min(h - 1, Math.max(0, Math.round(y - (dispY\[row + x] + driftY))));
-          const target = (ty \* w + tx) \* 4;
+          const tx = Math.min(w - 1, Math.max(0, Math.round(x - (dispX[row + x] + wave + driftX + sliceOffset))));
+          const ty = Math.min(h - 1, Math.max(0, Math.round(y - (dispY[row + x] + driftY))));
+          const target = (ty * w + tx) * 4;
 
           // Chromatic Aberration
           const rx = Math.min(w - 1, Math.max(0, tx + chroma));
           const bx = Math.min(w - 1, Math.max(0, tx - chroma));
 
-          let r = s\[(ty \* w + rx) \* 4];
-          let g = s\[target + 1];
-          let b = s\[(ty \* w + bx) \* 4 + 2];
+          let r = s[(ty * w + rx) * 4];
+          let g = s[target + 1];
+          let b = s[(ty * w + bx) * 4 + 2];
 
-          // Void Smear \& Black Crush
-          let lum = 0.299 \* r + 0.587 \* g + 0.114 \* b;
+          // Void Smear & Black Crush
+          let lum = 0.299 * r + 0.587 * g + 0.114 * b;
           if (lum < crushThresh) {
             const factor = Math.pow(Math.max(0, lum / crushThresh), 2.2);
-            r \*= factor;
-            g \*= factor;
-            b \*= factor;
-          } else if (lum < voidThresh \&\& p.voidThresh > 0) {
+            r *= factor;
+            g *= factor;
+            b *= factor;
+          } else if (lum < voidThresh && p.voidThresh > 0) {
             // Analog shadow pull
             const sm = Math.max(0, (lum - crushThresh) / (voidThresh - crushThresh));
-            r \*= sm;
-            g \*= sm;
-            b \*= sm;
+            r *= sm;
+            g *= sm;
+            b *= sm;
           }
 
-          // Scanlines \& Grain
-          r \*= scanline;
-          g \*= scanline;
-          b \*= scanline;
+          // Scanlines & Grain
+          r *= scanline;
+          g *= scanline;
+          b *= scanline;
 
           if (p.grain > 0) {
-            const noise = (Math.random() - 0.5) \* (p.grain \* 0.7);
+            const noise = (Math.random() - 0.5) * (p.grain * 0.7);
             r = Math.min(255, Math.max(0, r + noise));
             g = Math.min(255, Math.max(0, g + noise));
             b = Math.min(255, Math.max(0, b + noise));
           }
 
-          d\[idx] = r;
-          d\[idx + 1] = g;
-          d\[idx + 2] = b;
-          d\[idx + 3] = 255;
+          d[idx] = r;
+          d[idx + 1] = g;
+          d[idx + 2] = b;
+          d[idx + 3] = 255;
         }
       }
 
@@ -1369,7 +1366,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', initStudio);
-
+  </script>
 </body>
 </html>
-
