@@ -232,18 +232,19 @@
       gap: 2px;
     }
     .seg-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: calc(var(--rounded) - 2px);
       border: none;
       background: transparent;
       color: var(--on-surface-variant);
-      padding: var(--space-xs) var(--space-sm);
       font-family: var(--font-headline);
       font-size: 0.8125rem;
       font-weight: 600;
-      border-radius: calc(var(--rounded) - 2px);
       cursor: pointer;
-      min-height: 38px;
       transition: background-color var(--dur-micro) var(--ease-out),
                   color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
     }
     .seg-btn:hover {
       color: var(--on-surface);
@@ -253,30 +254,27 @@
       color: var(--primary);
     }
 
-    /* Main Workspace Layout */
+    /* Main Workspace Layout (Stage + Controls Sidebar) */
     .studio-workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 360px;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
       gap: var(--space-lg);
       align-items: start;
     }
-    @media (max-width: 1040px) {
+
+    @media (max-width: 1024px) {
       .studio-workspace {
         grid-template-columns: 1fr;
       }
     }
 
-    .stage-column {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    /* Panels */
+    /* Panels & Containers */
     .panel {
-      background: var(--surface-container);
+      background: var(--panel-gradient);
       border: var(--hairline);
       border-radius: var(--rounded-lg);
       padding: var(--space-md);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
     }
 
     /* Source & Preset Strip */
@@ -284,45 +282,46 @@
       display: grid;
       gap: var(--space-md);
     }
+
     .bar-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-md);
+      gap: var(--space-sm);
     }
+
     .sample-strip {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: var(--space-xs);
-      overflow-x: auto;
-      padding-bottom: 2px;
     }
     .section-kicker {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      text-transform: uppercase;
       letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
       color: var(--on-surface-variant);
       margin-right: var(--space-xs);
-      white-space: nowrap;
     }
 
     .sample-chip {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
-      padding: 4px 10px 4px 6px;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
       border-radius: var(--rounded-full);
       border: var(--hairline);
       background: var(--surface-container-low);
       color: var(--on-surface-variant);
+      font-family: var(--font-headline);
       font-size: 0.8125rem;
       cursor: pointer;
-      white-space: nowrap;
       transition: border-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out);
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
     }
     .sample-chip:hover {
       border-color: var(--outline);
@@ -333,10 +332,12 @@
       background-color: var(--cyan-tint);
       color: var(--primary);
     }
+
     .sample-thumb {
-      width: 24px;
-      height: 24px;
-      border-radius: var(--rounded-full);
+      width: 20px;
+      height: 26px;
+      border-radius: 2px;
+      border: 1px solid var(--outline-variant);
       object-fit: cover;
       background: #000;
     }
@@ -356,15 +357,16 @@
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
+      min-height: 40px;
       padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded);
       border: 1px dashed var(--outline);
       background: var(--surface-container-low);
       color: var(--on-surface);
+      font-family: var(--font-headline);
       font-size: 0.8125rem;
       font-weight: 500;
       cursor: pointer;
-      min-height: 36px;
       transition: border-color var(--dur-micro) var(--ease-out),
                   background-color var(--dur-micro) var(--ease-out);
     }
@@ -377,7 +379,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-sm);
+      gap: var(--space-xs);
       padding-top: var(--space-sm);
       border-top: var(--hairline);
     }
@@ -390,7 +392,7 @@
       background: var(--background);
       color: var(--on-surface-variant);
       font-family: var(--font-label);
-      font-size: 0.75rem;
+      font-size: var(--label-size);
       cursor: pointer;
       transition: border-color var(--dur-micro) var(--ease-out),
                   background-color var(--dur-micro) var(--ease-out),
@@ -406,11 +408,16 @@
       color: var(--primary);
     }
 
-    /* Canvas Stage Well */
+    /* Stage Area & Canvas Stage */
+    .stage-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+
     .canvas-well {
       position: relative;
-      min-height: 540px;
-      height: 68vh;
+      height: 72vh;
+      min-height: 520px;
       max-height: 820px;
       border-radius: var(--rounded-lg);
       border: var(--hairline-strong);
@@ -419,13 +426,12 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: inset 0 2px 24px rgba(0, 0, 0, 0.7);
+      box-shadow: inset 0 2px 24px rgba(0, 0, 0, 0.6);
     }
-    @media (max-width: 640px) {
-      .canvas-well {
-        min-height: 420px;
-        height: 56vh;
-      }
+
+    .canvas-well.drag-over {
+      outline: 2px dashed var(--primary);
+      outline-offset: -8px;
     }
 
     .viewport-box {
@@ -439,41 +445,63 @@
     #stage-canvas {
       display: block;
       max-width: 100%;
-      max-height: 64vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      cursor: crosshair;
+      max-height: 68vh;
       border-radius: 4px;
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      cursor: crosshair;
       touch-action: none;
     }
 
-    /* Draggable Split-Wipe Divider */
+    /* Drag Split Wipe Divider */
     .split-divider {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 2px;
       background: var(--primary);
-      box-shadow: 0 0 12px rgba(99, 199, 214, 0.8);
+      box-shadow: 0 0 14px rgba(99, 199, 214, 0.85);
       cursor: ew-resize;
       display: none;
-      pointer-events: auto;
       z-index: 20;
     }
-    .split-divider::after {
+    .split-divider::before {
       content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -12px;
+      width: 26px;
+      background: transparent;
+    }
+    .split-handle {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 28px;
       height: 28px;
-      border-radius: 50%;
+      border-radius: var(--rounded-full);
       background: var(--surface-container-high);
       border: 2px solid var(--primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+
+    /* Brush Preview Ring */
+    .brush-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(99, 199, 214, 0.85);
+      background: rgba(99, 199, 214, 0.08);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      display: none;
+      z-index: 25;
+      box-shadow: 0 0 10px rgba(99, 199, 214, 0.25);
     }
 
     /* Lockscreen Simulation Overlay */
@@ -483,144 +511,177 @@
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: 38px 24px 28px;
+      padding: 34px 22px 26px;
       pointer-events: none;
       z-index: 15;
-      color: var(--overlay-text);
       text-align: center;
-      font-family: var(--font-body);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      color: var(--overlay-text);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      transition: opacity var(--dur-short) var(--ease-out);
     }
     .lockscreen-overlay.is-visible {
       display: flex;
     }
-    .lock-top-bar {
+    .lock-topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
       font-size: 0.8125rem;
-      font-weight: 600;
+      letter-spacing: 0.04em;
       opacity: 0.85;
-      padding: 0 10px;
     }
-    .lock-clock-group {
-      margin-top: 18px;
+    .lock-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lock-hero {
+      display: grid;
+      gap: 4px;
+      margin-top: 6px;
     }
     .lock-date {
+      font-family: var(--font-body);
       font-size: 1.05rem;
       font-weight: 500;
-      letter-spacing: -0.01em;
       color: var(--overlay-subtext);
     }
     .lock-clock {
       font-family: var(--font-headline);
-      font-size: clamp(3.8rem, 3.2rem + 3.2vw, 5.2rem);
+      font-size: clamp(3.75rem, 8vw, 5.25rem);
       font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin-top: 4px;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
     }
     .lock-footer {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      padding: 0 16px;
+      padding: 0 12px;
     }
-    .lock-icon-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--overlay-scrim);
+    .lock-pill-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: rgba(12, 18, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: var(--on-surface);
     }
 
-    /* Drag & Drop Visual Scrim */
-    .drop-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(12, 18, 20, 0.88);
-      border: 2px dashed var(--primary);
+    /* Side-by-Side Dual Viewport Mode */
+    .dual-viewport-wrap {
       display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      width: 100%;
+      height: 100%;
+      padding: var(--space-sm);
+    }
+    .dual-substage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 30;
-      color: var(--primary);
-      font-family: var(--font-headline);
-      font-size: 1.25rem;
-      font-weight: 600;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: #000;
+      overflow: hidden;
     }
-    .drop-overlay.is-active {
-      display: flex;
+    .substage-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 10;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: rgba(12, 18, 20, 0.75);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+    #side-canvas-orig,
+    #side-canvas-dist {
+      max-width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
     }
 
-    /* Status Bar Under Stage */
-    .stage-status-bar {
+    /* Stage Footer Bar (Metrics & Quick Undo) */
+    .stage-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
       font-family: var(--font-label);
       font-size: var(--label-size);
       color: var(--on-surface-variant);
-      padding: 0 var(--space-xs);
     }
-    .status-left, .status-right {
+    .telemetry-group {
       display: flex;
       align-items: center;
-      gap: var(--space-sm);
+      gap: var(--space-md);
     }
-    .status-badge {
-      display: inline-flex;
+    .telemetry-item {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 2px 8px;
-      border-radius: var(--rounded-full);
-      background: var(--surface-container-high);
-      color: var(--on-surface);
+      gap: var(--space-xs);
     }
-    .status-dot {
-      width: 6px;
-      height: 6px;
+    .telemetry-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--tertiary);
+      background: var(--primary);
     }
 
-    /* Sidebar Controls Column */
+    .stage-actions-quick {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Controls Sidebar Tabs and Accordion Sections */
     .controls-column {
       display: grid;
       gap: var(--space-md);
     }
 
     .control-card {
-      background: var(--surface-container);
+      background: var(--panel-gradient);
       border: var(--hairline);
       border-radius: var(--rounded-lg);
       padding: var(--space-md);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
       display: grid;
       gap: var(--space-md);
     }
-
-    .card-header {
+    
+    .control-card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: var(--hairline);
-      padding-bottom: var(--space-xs);
+      gap: var(--space-sm);
     }
-    .card-title {
+    .panel-title {
+      margin: 0;
       font-family: var(--font-headline);
-      font-size: 0.9375rem;
+      font-size: var(--subhead-size);
       font-weight: 600;
       letter-spacing: var(--heading-tracking);
       color: var(--on-surface);
     }
-
+```css
     /* Brush Mode Grid */
     .brush-mode-grid {
       display: grid;
@@ -668,64 +729,159 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8125rem;
+      gap: var(--space-sm);
+    }
+    .slider-label-line label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
       color: var(--on-surface-variant);
     }
     .slider-val {
       font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      min-width: 4ch;
+      text-align: right;
     }
 
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
-      background: var(--surface-container-high);
-      border-radius: var(--rounded-full);
-      outline: none;
+      height: 24px;
+      background: transparent;
       cursor: pointer;
-      margin: 4px 0;
+      margin: 0;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--hairline);
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 16px;
       height: 16px;
-      border-radius: 50%;
+      margin-top: -6px;
+      border-radius: var(--rounded-full);
       background: var(--primary);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-      cursor: pointer;
+      border: 2px solid var(--background);
       transition: transform var(--dur-micro) var(--ease-out);
     }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
+    input[type="range"]:hover::-webkit-slider-thumb {
+      transform: scale(1.15);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--hairline);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
     }
 
-    /* Utilities */
+    .helper-hint {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .inline-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+    .switch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
     .icon-sm {
       width: 16px;
       height: 16px;
+      flex-shrink: 0;
+    }
+    .icon-lg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1020px) {
+      .studio-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .controls-column {
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .canvas-well {
+        padding: var(--space-sm);
+        min-height: 400px;
+      }
+      .viewport-stage[data-compare="side"] {
+        flex-direction: column;
+      }
+      .header-actions {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <main class="app-shell">
     <header class="studio-header">
       <div class="studio-title-group">
         <h1 class="studio-title">Midnight Distortion Studio</h1>
-        <p class="studio-subtitle">Direct face-melt brush, porcelain waxy smoothing, void shadow crushing, and analog glitch decay.</p>
+        <p class="studio-subtitle">Interactive face-melt brush, edge-preserving porcelain smoothing, void shadow crushing, and analog signal decay.</p>
       </div>
       <div class="header-actions">
-        <div class="segmented-group" role="group" aria-label="Comparison mode">
+        <div class="segmented-group" role="group" aria-label="Comparison view mode">
           <button type="button" class="seg-btn" id="mode-distorted" aria-pressed="true" onclick="setCompareMode('distorted')">Distorted</button>
           <button type="button" class="seg-btn" id="mode-split" aria-pressed="false" onclick="setCompareMode('split')">Split Wipe</button>
           <button type="button" class="seg-btn" id="mode-side" aria-pressed="false" onclick="setCompareMode('side')">Side-by-Side</button>
         </div>
+        <button type="button" class="btn" id="btn-peek" aria-pressed="false" title="Hold or press Spacebar to inspect original">
+          <i data-lucide="eye" class="icon-sm" aria-hidden="true"></i>
+          <span>Hold Original</span>
+        </button>
         <button type="button" class="btn btn-toggle" id="btn-lockscreen" aria-pressed="false" onclick="toggleLockscreenOverlay()">
           <i data-lucide="smartphone" class="icon-sm" aria-hidden="true"></i>
-          <span>03:14 Clock</span>
+          <span>03:14 Overlay</span>
         </button>
         <button type="button" class="btn btn-primary" id="btn-export" onclick="exportHighResPortrait()">
           <i data-lucide="download" class="icon-sm" aria-hidden="true"></i>
@@ -735,36 +891,36 @@
     </header>
 
     <div class="studio-workspace">
-      <!-- Main Stage -->
-      <section class="stage-column" aria-label="Distortion viewport">
+      <section class="stage-column" aria-label="Portrait distortion stage">
         <div class="panel source-preset-bar">
           <div class="bar-row">
             <div class="sample-strip" role="group" aria-label="Sample portraits">
-              <span class="section-kicker">Sample</span>
+              <span class="section-kicker">Source</span>
               <button type="button" class="sample-chip" data-sample="lockscreen" aria-pressed="true" onclick="selectSample('lockscreen')">
-                <canvas class="sample-thumb" id="thumb-lockscreen" width="24" height="24"></canvas>
+                <canvas class="sample-thumb" id="thumb-lockscreen" width="52" height="68" aria-hidden="true"></canvas>
                 <span>Lockscreen 03:14</span>
               </button>
               <button type="button" class="sample-chip" data-sample="porcelain" aria-pressed="false" onclick="selectSample('porcelain')">
-                <canvas class="sample-thumb" id="thumb-porcelain" width="24" height="24"></canvas>
-                <span>Porcelain</span>
+                <canvas class="sample-thumb" id="thumb-porcelain" width="52" height="68" aria-hidden="true"></canvas>
+                <span>Porcelain #07</span>
               </button>
               <button type="button" class="sample-chip" data-sample="vhs98" aria-pressed="false" onclick="selectSample('vhs98')">
-                <canvas class="sample-thumb" id="thumb-vhs98" width="24" height="24"></canvas>
-                <span>VHS 1998</span>
+                <canvas class="sample-thumb" id="thumb-vhs98" width="52" height="68" aria-hidden="true"></canvas>
+                <span>VHS Flash 98</span>
+              </button>
+              <button type="button" class="sample-chip" data-sample="twinsignal" aria-pressed="false" onclick="selectSample('twinsignal')">
+                <canvas class="sample-thumb" id="thumb-twinsignal" width="52" height="68" aria-hidden="true"></canvas>
+                <span>Twin Signal</span>
               </button>
             </div>
-
-            <div class="upload-btn-wrap">
-              <input type="file" id="file-upload" class="upload-input" accept="image/*" onchange="handleImageUpload(event)">
-              <label class="upload-label" for="file-upload">
-                <i data-lucide="upload" class="icon-sm" aria-hidden="true"></i>
-                <span>Upload Custom Photo</span>
-              </label>
-            </div>
+            <label class="upload-label" for="file-upload">
+              <i data-lucide="upload" class="icon-sm" aria-hidden="true"></i>
+              <span>Upload Photo</span>
+              <input type="file" id="file-upload" class="sr-only-input" accept="image/*" onchange="handleFileSelect(this.files)">
+            </label>
           </div>
 
-          <div class="preset-row" role="group" aria-label="Aesthetic presets">
+          <div class="preset-row" role="group" aria-label="Aesthetic distortion presets">
             <span class="section-kicker">Presets</span>
             <button type="button" class="preset-btn" data-preset="midnight_melt" aria-pressed="true" onclick="applyPreset('midnight_melt')">Midnight Melt</button>
             <button type="button" class="preset-btn" data-preset="uncanny_porcelain" aria-pressed="false" onclick="applyPreset('uncanny_porcelain')">Uncanny Porcelain</button>
@@ -776,67 +932,92 @@
         </div>
 
         <div class="canvas-well" id="drop-zone">
-          <div class="drop-overlay" aria-hidden="true">Drop Image to Load</div>
-          <div class="viewport-box">
-            <canvas id="stage-canvas"></canvas>
-            <div class="split-divider" id="split-divider"></div>
-            <div class="lockscreen-overlay" id="lockscreen-overlay">
-              <div class="lock-top-bar">
-                <span>Signal • LTE</span>
-                <span>84%</span>
+          <div class="drop-overlay" aria-hidden="true">
+            <i data-lucide="image-plus" class="icon-lg"></i>
+            <span>Drop portrait image to load</span>
+          </div>
+
+          <div class="viewport-stage" id="viewport-stage" data-compare="distorted">
+            <div class="canvas-frame original-frame" id="original-frame">
+              <span class="frame-badge">Original</span>
+              <canvas id="original-canvas"></canvas>
+            </div>
+
+            <div class="canvas-frame" id="output-frame">
+              <span class="frame-badge" id="output-badge">Distorted</span>
+              <canvas id="output-canvas"></canvas>
+
+              <div class="split-original-layer" id="split-original-layer">
+                <canvas id="split-canvas"></canvas>
               </div>
-              <div class="lock-clock-group">
+              <div class="split-divider" id="split-divider" role="slider" aria-label="Split comparison position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+                <div class="split-handle" aria-hidden="true">
+                  <i data-lucide="chevrons-left-right" class="icon-sm"></i>
+                </div>
+              </div>
+
+              <div class="lockscreen-overlay" id="lockscreen-overlay" aria-hidden="true">
                 <div class="lock-date">Tuesday, December 1</div>
-                <div class="lock-clock">03:14</div>
+                <div class="lock-time">03:14</div>
               </div>
-              <div class="lock-footer">
-                <div class="lock-icon-btn"><i data-lucide="flashlight" class="icon-sm"></i></div>
-                <div class="lock-icon-btn"><i data-lucide="camera" class="icon-sm"></i></div>
-              </div>
+
+              <div class="brush-cursor" id="brush-cursor" aria-hidden="true"></div>
             </div>
           </div>
-        </div>
 
-        <div class="stage-status-bar">
-          <div class="status-left">
-            <span class="status-badge"><span class="status-dot"></span><span id="badge-status">Ready</span></span>
-            <span id="label-resolution">640 × 840 px</span>
-          </div>
-          <div class="status-right">
-            <span id="label-brush-info">Brush: Melt Push (Radius 52px)</span>
-            <button type="button" class="preset-btn" style="padding: 2px 6px; min-height: 26px;" onclick="resetBrushStrokes()">Clear Strokes</button>
+          <div class="stage-telemetry">
+            <div class="telemetry-metrics">
+              <span class="status-chip" id="status-chip">Ready</span>
+              <span id="meta-resolution">450 × 600 px</span>
+              <span id="meta-render-time">Render: 0 ms</span>
+              <span id="meta-stroke-count">Brush strokes: 0</span>
+            </div>
+            <div class="brush-actions">
+              <button type="button" class="btn btn-compact" id="btn-undo-stroke" onclick="undoLastStroke()" disabled>
+                <i data-lucide="undo-2" class="icon-sm" aria-hidden="true"></i>
+                <span>Undo Stroke</span>
+              </button>
+              <button type="button" class="btn btn-compact" id="btn-clear-strokes" onclick="clearAllStrokes()" disabled>
+                <i data-lucide="eraser" class="icon-sm" aria-hidden="true"></i>
+                <span>Clear Warps</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Sidebar Controls -->
-      <aside class="controls-column" aria-label="Distortion controls">
-        <!-- Interactive Brush -->
-        <section class="control-card">
-          <div class="card-header">
-            <h2 class="card-title">Interactive Brush</h2>
+      <aside class="controls-column" aria-label="Distortion parameters and brush tools">
+        <!-- 1. Interactive Liquefy Brush -->
+        <section class="control-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Liquefy &amp; Melt Brush</h2>
+            <span class="section-kicker">Direct Canvas</span>
           </div>
-          <div class="brush-mode-grid" role="group" aria-label="Brush tool">
-            <button type="button" class="tool-btn" data-brush="push" aria-pressed="true" onclick="setBrushMode('push')">
-              <i data-lucide="move" class="icon-sm"></i><span>Melt / Push</span>
+          <div class="brush-mode-grid" role="group" aria-label="Liquefy brush mode">
+            <button type="button" class="tool-btn" data-brush="pull" aria-pressed="true" onclick="setBrushMode('pull')">
+              <i data-lucide="move" class="icon-sm" aria-hidden="true"></i>
+              <span>Pull / Smudge</span>
+            </button>
+            <button type="button" class="tool-btn" data-brush="drip" aria-pressed="false" onclick="setBrushMode('drip')">
+              <i data-lucide="droplets" class="icon-sm" aria-hidden="true"></i>
+              <span>Wax Drip</span>
             </button>
             <button type="button" class="tool-btn" data-brush="swirl" aria-pressed="false" onclick="setBrushMode('swirl')">
-              <i data-lucide="rotate-cw" class="icon-sm"></i><span>Swirl</span>
+              <i data-lucide="loader" class="icon-sm" aria-hidden="true"></i>
+              <span>Vortex Swirl</span>
             </button>
             <button type="button" class="tool-btn" data-brush="pinch" aria-pressed="false" onclick="setBrushMode('pinch')">
-              <i data-lucide="minimize-2" class="icon-sm"></i><span>Pinch</span>
-            </button>
-            <button type="button" class="tool-btn" data-brush="restore" aria-pressed="false" onclick="setBrushMode('restore')">
-              <i data-lucide="rotate-ccw" class="icon-sm"></i><span>Restore</span>
+              <i data-lucide="minimize-2" class="icon-sm" aria-hidden="true"></i>
+              <span>Pinch / Hollow</span>
             </button>
           </div>
           <div class="slider-list">
             <div class="slider-row">
               <div class="slider-label-line">
                 <label for="brush-radius">Brush Radius</label>
-                <span class="slider-val" id="val-brush-radius">52px</span>
+                <span class="slider-val" id="val-brush-radius">52 px</span>
               </div>
-              <input type="range" id="brush-radius" min="14" max="140" value="52" oninput="setBrushConfig('radius', this.value)">
+              <input type="range" id="brush-radius" min="14" max="120" value="52" oninput="setBrushConfig('radius', this.value)">
             </div>
             <div class="slider-row">
               <div class="slider-label-line">
@@ -846,25 +1027,27 @@
               <input type="range" id="brush-strength" min="10" max="100" value="68" oninput="setBrushConfig('strength', this.value)">
             </div>
           </div>
+          <p class="helper-hint">Click and drag directly on the distorted canvas to stretch eyes, melt jawlines, or blend features together.</p>
         </section>
 
-        <!-- Liquefy & Distortion -->
-        <section class="control-card">
-          <div class="card-header">
-            <h2 class="card-title">Melt &amp; Wave Frequency</h2>
+        <!-- 2. Parametric Warp & Melt -->
+        <section class="control-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Warp &amp; Vector Melt</h2>
+            <span class="section-kicker">Noise Field</span>
           </div>
           <div class="slider-list">
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="param-melt">Face Melt Intensity</label>
+                <label for="param-melt">Melt Intensity</label>
                 <span class="slider-val" id="val-melt">34</span>
               </div>
               <input type="range" id="param-melt" min="0" max="100" value="34" oninput="updateParam('melt', this.value)">
             </div>
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="param-freq">Wave Frequency</label>
-                <span class="slider-val" id="val-freq">32</span>
+                <label for="param-freq">Noise Frequency</label>
+                <span class="slider-val" id="val-freq">3.2</span>
               </div>
               <input type="range" id="param-freq" min="10" max="100" value="32" oninput="updateParam('freq', this.value)">
             </div>
@@ -875,32 +1058,61 @@
               </div>
               <input type="range" id="param-drift-angle" min="-180" max="180" value="90" oninput="updateParam('driftAngle', this.value)">
             </div>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <label for="param-drift-bias">Directional Drift</label>
+                <span class="slider-val" id="val-drift-bias">48</span>
+              </div>
+              <input type="range" id="param-drift-bias" min="0" max="100" value="48" oninput="updateParam('driftBias', this.value)">
+            </div>
+          </div>
+          <div class="inline-switch-row">
+            <span class="switch-label">Live Drift Pulse</span>
+            <button type="button" class="btn btn-compact btn-toggle" id="btn-live-drift" aria-pressed="false" onclick="toggleLiveDrift()">Off</button>
           </div>
         </section>
 
-        <!-- Shading & Void Black -->
-        <section class="control-card">
-          <div class="card-header">
-            <h2 class="card-title">Tonal &amp; Void Shading</h2>
+        <!-- 3. Waxy / Porcelain Smoothing -->
+        <section class="control-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Porcelain Smoothing</h2>
+            <span class="section-kicker">Surface Blur</span>
           </div>
           <div class="slider-list">
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="param-bright">Brightness</label>
-                <span class="slider-val" id="val-bright">100%</span>
+                <label for="param-smooth">Waxy Smoothness</label>
+                <span class="slider-val" id="val-smooth">72</span>
               </div>
-              <input type="range" id="param-bright" min="20" max="200" value="100" oninput="updateParam('bright', this.value)">
+              <input type="range" id="param-smooth" min="0" max="100" value="72" oninput="updateParam('smooth', this.value)">
             </div>
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="param-contrast">Contrast</label>
-                <span class="slider-val" id="val-contrast">120%</span>
+                <label for="param-edge-preserve">Edge Preservation</label>
+                <span class="slider-val" id="val-edge-preserve">74</span>
               </div>
-              <input type="range" id="param-contrast" min="50" max="250" value="120" oninput="updateParam('contrast', this.value)">
+              <input type="range" id="param-edge-preserve" min="10" max="100" value="74" oninput="updateParam('edgePreserve', this.value)">
             </div>
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="param-void-thresh">Void Smear Threshold</label>
+                <label for="param-wax-sheen">Mannequin Sheen</label>
+                <span class="slider-val" id="val-wax-sheen">38</span>
+              </div>
+              <input type="range" id="param-wax-sheen" min="0" max="100" value="38" oninput="updateParam('waxSheen', this.value)">
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Void Crush & Dark Contours -->
+        <section class="control-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Void Crush &amp; Contours</h2>
+            <span class="section-kicker">Abyssal Ink</span>
+          </div>
+          <div class="slider-list">
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <label for="param-void-thresh">Void Threshold</label>
                 <span class="slider-val" id="val-void-thresh">56</span>
               </div>
               <input type="range" id="param-void-thresh" min="0" max="100" value="56" oninput="updateParam('voidThresh', this.value)">
@@ -912,22 +1124,37 @@
               </div>
               <input type="range" id="param-black-crush" min="0" max="100" value="68" oninput="updateParam('blackCrush', this.value)">
             </div>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <label for="param-pallor">Bone Pallor</label>
+                <span class="slider-val" id="val-pallor">62</span>
+              </div>
+              <input type="range" id="param-pallor" min="0" max="100" value="62" oninput="updateParam('pallor', this.value)">
+            </div>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <label for="param-contour">Dark Contour Ink</label>
+                <span class="slider-val" id="val-contour">58</span>
+              </div>
+              <input type="range" id="param-contour" min="0" max="100" value="58" oninput="updateParam('contour', this.value)">
+            </div>
+            <div class="slider-row">
+              <div class="slider-label-line">
+                <label for="param-socket">Socket Depth</label>
+                <span class="slider-val" id="val-socket">46</span>
+              </div>
+              <input type="range" id="param-socket" min="0" max="100" value="46" oninput="updateParam('socket', this.value)">
+            </div>
           </div>
         </section>
 
-        <!-- Skin & Analog Decay -->
-        <section class="control-card">
-          <div class="card-header">
-            <h2 class="card-title">Glitch Decay &amp; Porcelain</h2>
+        <!-- 5. Glitch & Signal Decay -->
+        <section class="control-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Glitch &amp; Signal Decay</h2>
+            <button type="button" class="btn btn-compact" onclick="reseedGlitch()">Reseed</button>
           </div>
           <div class="slider-list">
-            <div class="slider-row">
-              <div class="slider-label-line">
-                <label for="param-smooth">Waxy Porcelain Polish</label>
-                <span class="slider-val" id="val-smooth">72</span>
-              </div>
-              <input type="range" id="param-smooth" min="0" max="100" value="72" oninput="updateParam('smooth', this.value)">
-            </div>
             <div class="slider-row">
               <div class="slider-label-line">
                 <label for="param-chromatic">Chromatic Shift</label>
@@ -937,7 +1164,7 @@
             </div>
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="param-datamosh">Digital Slice / Datamosh</label>
+                <label for="param-datamosh">Datamosh Slices</label>
                 <span class="slider-val" id="val-datamosh">14</span>
               </div>
               <input type="range" id="param-datamosh" min="0" max="100" value="14" oninput="updateParam('datamosh', this.value)">
@@ -951,7 +1178,7 @@
             </div>
             <div class="slider-row">
               <div class="slider-label-line">
-                <label for="param-grain">Analog Film Grain</label>
+                <label for="param-grain">Sensor Grain</label>
                 <span class="slider-val" id="val-grain">28</span>
               </div>
               <input type="range" id="param-grain" min="0" max="100" value="28" oninput="updateParam('grain', this.value)">
@@ -960,409 +1187,1488 @@
         </section>
       </aside>
     </div>
-  </div>
+  </main>
 
+  <api-shim></api-shim>
   <script>
     'use strict';
 
+    // -------------------------------------------------------------------------
+    // Presets & Application State
+    // -------------------------------------------------------------------------
     const PRESETS = {
       midnight_melt: {
-        melt: 34, freq: 32, driftAngle: 90,
-        bright: 100, contrast: 120, voidThresh: 56, blackCrush: 68,
-        smooth: 72, chromatic: 26, datamosh: 14, scanlines: 22, grain: 28
+        melt: 34, freq: 32, driftAngle: 90, driftBias: 48,
+        smooth: 72, edgePreserve: 74, waxSheen: 38,
+        voidThresh: 56, blackCrush: 68, pallor: 62, contour: 58, socket: 46,
+        chromatic: 26, datamosh: 14, scanlines: 22, grain: 28
       },
       uncanny_porcelain: {
-        melt: 14, freq: 24, driftAngle: 90,
-        bright: 110, contrast: 135, voidThresh: 34, blackCrush: 36,
-        smooth: 92, chromatic: 8, datamosh: 0, scanlines: 8, grain: 10
+        melt: 14, freq: 24, driftAngle: 90, driftBias: 15,
+        smooth: 92, edgePreserve: 84, waxSheen: 72,
+        voidThresh: 34, blackCrush: 36, pallor: 74, contour: 66, socket: 32,
+        chromatic: 6, datamosh: 0, scanlines: 8, grain: 10
       },
       datamosh_drift: {
-        melt: 58, freq: 52, driftAngle: 45,
-        bright: 95, contrast: 140, voidThresh: 62, blackCrush: 74,
-        smooth: 35, chromatic: 64, datamosh: 68, scanlines: 38, grain: 46
+        melt: 48, freq: 44, driftAngle: 12, driftBias: 58,
+        smooth: 35, edgePreserve: 62, waxSheen: 18,
+        voidThresh: 42, blackCrush: 48, pallor: 35, contour: 32, socket: 25,
+        chromatic: 72, datamosh: 76, scanlines: 44, grain: 36
       },
       analog_static: {
-        melt: 22, freq: 44, driftAngle: 180,
-        bright: 90, contrast: 110, voidThresh: 48, blackCrush: 54,
-        smooth: 45, chromatic: 42, datamosh: 30, scanlines: 70, grain: 65
+        melt: 18, freq: 52, driftAngle: 88, driftBias: 20,
+        smooth: 26, edgePreserve: 55, waxSheen: 10,
+        voidThresh: 60, blackCrush: 64, pallor: 82, contour: 44, socket: 54,
+        chromatic: 46, datamosh: 28, scanlines: 78, grain: 82
       },
       deep_void: {
-        melt: 45, freq: 28, driftAngle: 90,
-        bright: 85, contrast: 170, voidThresh: 80, blackCrush: 90,
-        smooth: 80, chromatic: 18, datamosh: 8, scanlines: 15, grain: 24
+        melt: 26, freq: 28, driftAngle: 90, driftBias: 40,
+        smooth: 68, edgePreserve: 80, waxSheen: 22,
+        voidThresh: 78, blackCrush: 92, pallor: 88, contour: 84, socket: 78,
+        chromatic: 12, datamosh: 6, scanlines: 18, grain: 32
       },
       clean_reset: {
-        melt: 0, freq: 30, driftAngle: 90,
-        bright: 100, contrast: 100, voidThresh: 0, blackCrush: 0,
-        smooth: 0, chromatic: 0, datamosh: 0, scanlines: 0, grain: 0
+        melt: 0, freq: 30, driftAngle: 90, driftBias: 0,
+        smooth: 0, edgePreserve: 70, waxSheen: 0,
+        voidThresh: 0, blackCrush: 0, pallor: 0, contour: 0, socket: 0,
+        chromatic: 0, datamosh: 0, scanlines: 0, grain: 0
       }
     };
 
-    let appState = {
+    const MAX_STORED_STROKES = 140;
+    const WORK_MAX_DIM = 580;
+    const EXPORT_MAX_DIM = 1200;
+
+    const appState = {
+      sampleId: 'lockscreen',
+      isCustomUpload: false,
       presetId: 'midnight_melt',
       compareMode: 'distorted',
       splitRatio: 0.5,
       lockscreenOverlay: false,
-      brushMode: 'push',
+      liveDrift: false,
+      driftPhase: 0,
+      glitchSeed: 4091,
+      brushMode: 'pull',
       brushRadius: 52,
       brushStrength: 68,
       params: Object.assign({}, PRESETS.midnight_melt),
       strokes: []
     };
 
-    let baseCanvas = document.createElement('canvas');
-    let baseCtx = baseCanvas.getContext('2d');
-    let stageCanvas = document.getElementById('stage-canvas');
-    let stageCtx = stageCanvas.getContext('2d', { willReadFrequently: true });
-    let dispX, dispY;
-    let isDrawing = false;
+    // Runtime canvas buffers
+    let fullSourceCanvas = document.createElement('canvas');
+    let workSourceCanvas = document.createElement('canvas');
+    let workWidth = 450;
+    let workHeight = 600;
+    let workSrcPixels = null; // Uint8ClampedArray
+    let brushDispX = new Float32Array(0);
+    let brushDispY = new Float32Array(0);
+
+    let isPeekingOriginal = false;
+    let renderScheduled = false;
+    let driftRafId = 0;
+    let saveTimer = 0;
+    let isBrushing = false;
+    let lastBrushPos = null;
     let isDraggingSplit = false;
-    let lastPos = null;
 
-    function initStudio() {
-      if (window.lucide) window.lucide.createIcons();
-      loadSample('lockscreen');
-      setupSplitDivider();
-      setupStageInteraction();
+    // -------------------------------------------------------------------------
+    // Deterministic Noise Table
+    // -------------------------------------------------------------------------
+    const PERM = new Uint8Array(512);
+    (function initPerm() {
+      const p = new Uint8Array(256);
+      for (let i = 0; i < 256; i++) p[i] = i;
+      let s = 1337;
+      for (let i = 255; i > 0; i--) {
+        s = (s * 16807) % 2147483647;
+        const j = s % (i + 1);
+        const tmp = p[i];
+        p[i] = p[j];
+        p[j] = tmp;
+      }
+      for (let i = 0; i < 512; i++) PERM[i] = p[i & 255];
+    })();
+
+    function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+    function lerp(a, b, t) { return a + t * (b - a); }
+    function grad2(hash, x, y) {
+      const h = hash & 7;
+      const u = h < 4 ? x : y;
+      const v = h < 4 ? y : x;
+      return ((h & 1) ? -u : u) + ((h & 2) ? -2.0 * v : 2.0 * v);
     }
 
-    function loadSample(id) {
-      baseCanvas.width = 640;
-      baseCanvas.height = 840;
-      stageCanvas.width = 640;
-      stageCanvas.height = 840;
-
-      baseCtx.fillStyle = '#060809';
-      baseCtx.fillRect(0, 0, 640, 840);
-
-      // Render default eerie portrait
-      const grad = baseCtx.createRadialGradient(320, 380, 20, 320, 380, 240);
-      grad.addColorStop(0, '#e5ebed');
-      grad.addColorStop(0.65, '#929fa3');
-      grad.addColorStop(1, '#060809');
-
-      baseCtx.fillStyle = grad;
-      baseCtx.beginPath();
-      baseCtx.ellipse(320, 390, 150, 210, 0, 0, Math.PI * 2);
-      baseCtx.fill();
-
-      // Eye hollows and mouth
-      baseCtx.fillStyle = '#060809';
-      baseCtx.beginPath();
-      baseCtx.ellipse(270, 360, 20, 14, 0, 0, Math.PI * 2);
-      baseCtx.ellipse(370, 360, 20, 14, 0, 0, Math.PI * 2);
-      baseCtx.ellipse(320, 470, 26, 8, 0, 0, Math.PI * 2);
-      baseCtx.fill();
-
-      resetDisplacement();
-      renderAll();
+    function perlin2D(x, y) {
+      const X = Math.floor(x) & 255;
+      const Y = Math.floor(y) & 255;
+      const xf = x - Math.floor(x);
+      const yf = y - Math.floor(y);
+      const u = fade(xf);
+      const v = fade(yf);
+      const aa = PERM[PERM[X] + Y];
+      const ab = PERM[PERM[X] + Y + 1];
+      const ba = PERM[PERM[X + 1] + Y];
+      const bb = PERM[PERM[X + 1] + Y + 1];
+      const x1 = lerp(grad2(aa, xf, yf), grad2(ba, xf - 1, yf), u);
+      const x2 = lerp(grad2(ab, xf, yf - 1), grad2(bb, xf - 1, yf - 1), u);
+      return lerp(x1, x2, v) * 0.45;
     }
 
-    function resetDisplacement() {
-      dispX = new Float32Array(stageCanvas.width * stageCanvas.height);
-      dispY = new Float32Array(stageCanvas.width * stageCanvas.height);
-      appState.strokes = [];
+    function fbm2D(x, y) {
+      return perlin2D(x, y) * 0.68 + perlin2D(x * 2.03 + 5.2, y * 2.03 + 1.3) * 0.32;
     }
 
-    function resetBrushStrokes() {
-      resetDisplacement();
-      renderAll();
-      setStatusBadge('Strokes Cleared', 'ok');
+    // -------------------------------------------------------------------------
+    // Procedural High-Detail Sample Portrait Generator
+    // -------------------------------------------------------------------------
+    function renderSamplePortrait(canvas, sampleId, w, h) {
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const themes = {
+        lockscreen: {
+          bgTop: '#161b20', bgBot: '#06080a',
+          skinBase: '#cbd0d2', skinMid: '#a7aeb2', skinShadow: '#586066', skinSpec: '#eef2f3',
+          hair: '#0c0e11', hairRim: '#262d34',
+          eyeSclera: '#dfe4e6', iris: '#1a242b', lipTop: '#6c686e', lipBot: '#8b8388',
+          collar: '#0a0c0e', lightOffsetX: 0.02, tilt: 0
+        },
+        porcelain: {
+          bgTop: '#24292e', bgBot: '#0f1316',
+          skinBase: '#e3dcd8', skinMid: '#c8bdb8', skinShadow: '#7b716d', skinSpec: '#fbf8f6',
+          hair: '#171416', hairRim: '#3a3236',
+          eyeSclera: '#f0ece9', iris: '#2a2220', lipTop: '#8e6c6b', lipBot: '#a98482',
+          collar: '#14171a', lightOffsetX: -0.02, tilt: 0
+        },
+        vhs98: {
+          bgTop: '#2e2724', bgBot: '#14100f',
+          skinBase: '#d8beaa', skinMid: '#b5947d', skinShadow: '#543e33', skinSpec: '#f5e6d8',
+          hair: '#18110e', hairRim: '#3b2b23',
+          eyeSclera: '#e8e2dc', iris: '#271a14', lipTop: '#7d5049', lipBot: '#99675f',
+          collar: '#1c2026', lightOffsetX: 0.06, tilt: 0.015
+        },
+        twinsignal: {
+          bgTop: '#141920', bgBot: '#07090c',
+          skinBase: '#d1d5da', skinMid: '#8a939e', skinShadow: '#232830', skinSpec: '#f2f5f8',
+          hair: '#0b0d10', hairRim: '#4a5a68',
+          eyeSclera: '#e2e6ea', iris: '#152028', lipTop: '#5c5b63', lipBot: '#7c7880',
+          collar: '#0b0d10', lightOffsetX: -0.18, tilt: -0.02
+        }
+      };
+
+      const th = themes[sampleId] || themes.lockscreen;
+      const cx = w * 0.5;
+      const cy = h * 0.44;
+      const headW = w * 0.27;
+      const headH = h * 0.255;
+
+      // Studio Backdrop
+      const bgGrad = ctx.createRadialGradient(cx + w * th.lightOffsetX, cy, w * 0.05, cx, cy, h * 0.72);
+      bgGrad.addColorStop(0, th.bgTop);
+      bgGrad.addColorStop(1, th.bgBot);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Harsh flash shadow for VHS98
+      if (sampleId === 'vhs98') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.52)';
+        ctx.filter = `blur(${Math.round(w * 0.022)}px)`;
+        ctx.beginPath();
+        ctx.ellipse(cx - w * 0.055, cy + h * 0.015, headW * 1.08, headH * 1.12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ```javascript
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(th.tilt);
+
+      // Hair Back Volume
+      ctx.fillStyle = th.hair;
+      ctx.beginPath();
+      ctx.ellipse(0, -headH * 0.08, headW * 1.18, headH * 1.16, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Neck & Collar
+      ctx.fillStyle = th.skinShadow;
+      ctx.beginPath();
+      ctx.moveTo(-headW * 0.44, headH * 0.65);
+      ctx.quadraticCurveTo(0, headH * 0.85, headW * 0.44, headH * 0.65);
+      ctx.lineTo(headW * 0.58, headH * 1.6);
+      ctx.lineTo(-headW * 0.58, headH * 1.6);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = th.collar;
+      ctx.beginPath();
+      ctx.moveTo(-headW * 0.95, headH * 1.25);
+      ctx.quadraticCurveTo(0, headH * 1.48, headW * 0.95, headH * 1.25);
+      ctx.lineTo(headW * 1.15, h * 0.6);
+      ctx.lineTo(-headW * 1.15, h * 0.6);
+      ctx.closePath();
+      ctx.fill();
+
+      // Head Base Shape (Porcelain / Sculpted)
+      const skinGrad = ctx.createRadialGradient(-headW * 0.12, -headH * 0.18, headW * 0.15, 0, 0, headH * 1.05);
+      skinGrad.addColorStop(0, th.skinSpec);
+      skinGrad.addColorStop(0.35, th.skinBase);
+      skinGrad.addColorStop(0.72, th.skinMid);
+      skinGrad.addColorStop(1, th.skinShadow);
+      ctx.fillStyle = skinGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, headW, headH, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cheeks & Jawbone Shading
+      const cheekGrad = ctx.createRadialGradient(0, headH * 0.35, headW * 0.2, 0, headH * 0.35, headW * 0.9);
+      cheekGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      cheekGrad.addColorStop(1, 'rgba(0,0,0,0.48)');
+      ctx.fillStyle = cheekGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, headH * 0.22, headW * 0.92, headH * 0.78, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Forehead Sheen / Mannequin Reflection
+      const sheenGrad = ctx.createLinearGradient(0, -headH * 0.78, 0, -headH * 0.2);
+      sheenGrad.addColorStop(0, 'rgba(255,255,255,0.42)');
+      sheenGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sheenGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, -headH * 0.46, headW * 0.65, headH * 0.28, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye Sockets (Deep Void Cavities)
+      const eyeY = -headH * 0.05;
+      const eyeDist = headW * 0.42;
+      const sockW = headW * 0.28;
+      const sockH = headH * 0.24;
+
+      function renderEyeSocket(ex, side) {
+        ctx.save();
+        const sockGrad = ctx.createRadialGradient(ex, eyeY, sockW * 0.1, ex, eyeY, sockW * 1.15);
+        sockGrad.addColorStop(0, '#000000');
+        sockGrad.addColorStop(0.55, '#121619');
+        sockGrad.addColorStop(0.85, th.skinShadow);
+        sockGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sockGrad;
+        ctx.beginPath();
+        ctx.ellipse(ex, eyeY, sockW, sockH, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eye Sclera & Dark Pupil
+        ctx.fillStyle = th.eyeSclera;
+        ctx.beginPath();
+        ctx.ellipse(ex, eyeY, sockW * 0.58, sockH * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glassy Iris
+        ctx.fillStyle = th.iris;
+        ctx.beginPath();
+        ctx.arc(ex + (side * sockW * 0.05), eyeY, sockW * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pin-prick Reflection
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(ex + (side * sockW * 0.05) - sockW * 0.08, eyeY - sockW * 0.08, sockW * 0.065, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      renderEyeSocket(-eyeDist, -1);
+      renderEyeSocket(eyeDist, 1);
+
+      // Nose Bridge & Hollow Nostrils
+      const noseY = headH * 0.18;
+      ctx.fillStyle = th.skinShadow;
+      ctx.beginPath();
+      ctx.moveTo(-headW * 0.08, eyeY + sockH * 0.4);
+      ctx.lineTo(-headW * 0.13, noseY);
+      ctx.quadraticCurveTo(0, noseY + headH * 0.09, headW * 0.13, noseY);
+      ctx.lineTo(headW * 0.08, eyeY + sockH * 0.4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Nose Highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.32)';
+      ctx.beginPath();
+      ctx.ellipse(-headW * 0.015, noseY - headH * 0.04, headW * 0.035, headH * 0.12, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Nostril Cavities
+      ctx.fillStyle = '#020304';
+      ctx.beginPath();
+      ctx.ellipse(-headW * 0.065, noseY + headH * 0.03, headW * 0.035, headH * 0.02, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(headW * 0.065, noseY + headH * 0.03, headW * 0.035, headH * 0.02, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Closed Neutral Lips (Waxy Sheen & Center Seam)
+      const lipY = headH * 0.48;
+      const lipW = headW * 0.38;
+      const lipH = headH * 0.11;
+
+      ctx.fillStyle = th.lipTop;
+      ctx.beginPath();
+      ctx.moveTo(-lipW, lipY);
+      ctx.quadraticCurveTo(-lipW * 0.4, lipY - lipH * 0.65, 0, lipY - lipH * 0.28);
+      ctx.quadraticCurveTo(lipW * 0.4, lipY - lipH * 0.65, lipW, lipY);
+      ctx.quadraticCurveTo(0, lipY + lipH * 0.15, -lipW, lipY);
+      ctx.fill();
+
+      ctx.fillStyle = th.lipBot;
+      ctx.beginPath();
+      ctx.moveTo(-lipW, lipY);
+      ctx.quadraticCurveTo(0, lipY + lipH * 0.15, lipW, lipY);
+      ctx.quadraticCurveTo(0, lipY + lipH * 0.82, -lipW, lipY);
+      ctx.fill();
+
+      // Dark Seam Line
+      ctx.strokeStyle = '#050708';
+      ctx.lineWidth = Math.max(1.2, w * 0.0032);
+      ctx.beginPath();
+      ctx.moveTo(-lipW * 0.94, lipY);
+      ctx.quadraticCurveTo(0, lipY + lipH * 0.12, lipW * 0.94, lipY);
+      ctx.stroke();
+
+      // Hair Forefront Strands & Framing
+      ctx.fillStyle = th.hair;
+      ctx.beginPath();
+      ctx.moveTo(-headW * 0.98, -headH * 0.3);
+      ctx.quadraticCurveTo(-headW * 0.5, -headH * 1.05, 0, -headH * 0.72);
+      ctx.quadraticCurveTo(headW * 0.6, -headH * 1.02, headW * 0.98, -headH * 0.3);
+      ctx.lineTo(headW * 0.88, headH * 0.4);
+      ctx.quadraticCurveTo(headW * 0.6, -headH * 0.42, 0, -headH * 0.52);
+      ctx.quadraticCurveTo(-headW * 0.6, -headH * 0.42, -headW * 0.88, headH * 0.4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Second Ghost Face for Twin Signal
+      if (sampleId === 'twinsignal') {
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        ctx.translate(w * 0.22, -h * 0.035);
+        ctx.scale(0.86, 0.86);
+
+        ctx.fillStyle = th.skinShadow;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, headW, headH, 0.04, 0, Math.PI * 2);
+        ctx.fill();
+
+        renderEyeSocket(-eyeDist, -1);
+        renderEyeSocket(eyeDist, 1);
+
+        ctx.fillStyle = '#000000';
+        ctx.beginPath();
+        ctx.ellipse(0, headH * 0.48, lipW * 0.82, lipH * 0.48, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore(); // Restore world transform
+
+      // Subtle Analog Vignette & Film grain wash
+      const vig = ctx.createRadialGradient(cx, cy, Math.min(w, h) * 0.38, cx, cy, Math.max(w, h) * 0.75);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.64)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
     }
 
-    function applyPreset(id) {
-      if (!PRESETS[id]) return;
-      appState.presetId = id;
-      appState.params = Object.assign({}, PRESETS[id]);
-      document.querySelectorAll('.preset-btn').forEach(b => {
-        b.setAttribute('aria-pressed', b.dataset.preset === id ? 'true' : 'false');
-      });
-      syncSliders();
-      renderAll();
+    // -------------------------------------------------------------------------
+    // Full Image Distortion Processing Pipeline (Pure Typed-Array Implementation)
+    // -------------------------------------------------------------------------
+    function processDistortionPipeline(srcPixels, w, h, dispX, dispY, params, driftPhase, glitchSeed) {
+      const len = w * h;
+      const outRgb = new Uint8ClampedArray(len * 3);
+
+      // Precalculate distortion parameters
+      const melt = params.melt / 100;
+      const freq = (params.freq / 100) * 0.042;
+      const angleRad = (params.driftAngle * Math.PI) / 180;
+      const driftBias = (params.driftBias / 100) * (w * 0.16);
+      const biasDx = Math.cos(angleRad) * driftBias;
+      const biasDy = Math.sin(angleRad) * driftBias;
+      const waveAmp = melt * (w * 0.095);
+
+      // 1. Coordinate Warping: Perlin FBM Flow + Procedural Sine Wave + Interactive Brush Displacements
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        const normY = y / h;
+        const wave = Math.sin(y * freq + driftPhase) * waveAmp;
+
+        for (let x = 0; x < w; x++) {
+          const idx = row + x;
+          const normX = x / w;
+
+          // Flow Noise Field
+          const n1 = fbm2D(normX * 3.8 + driftPhase * 0.25, normY * 3.8);
+          const flowDx = n1 * waveAmp * 1.35;
+          const flowDy = fbm2D(normX * 3.8 + 8.1, normY * 3.8 + driftPhase * 0.25) * waveAmp * 1.35;
+
+          // Combined Displacements
+          let totalDx = wave + flowDx + biasDx * (normY * 0.9 + 0.1);
+          let totalDy = flowDy + biasDy * (normY * 0.9 + 0.1);
+
+          if (dispX && dispY) {
+            totalDx += dispX[idx];
+            totalDy += dispY[idx];
+          }
+
+          // Sample Source Coordinates with Clamp
+          let sx = Math.round(x - totalDx);
+          let sy = Math.round(y - totalDy);
+          if (sx < 0) sx = 0; else if (sx >= w) sx = w - 1;
+          if (sy < 0) sy = 0; else if (sy >= h) sy = h - 1;
+
+          const sIdx = (sy * w + sx) * 4;
+          const oIdx = idx * 3;
+          outRgb[oIdx] = srcPixels[sIdx];
+          outRgb[oIdx + 1] = srcPixels[sIdx + 1];
+          outRgb[oIdx + 2] = srcPixels[sIdx + 2];
+        }
+      }
+
+      // 2. Porcelain / Waxy Edge-Preserving Surface Smoothing
+      if (params.smooth > 0) {
+        applyBilateralPorcelainFilter(outRgb, w, h, params.smooth, params.edgePreserve);
+      }
+
+      // 3. Mannequin Wax Sheen / Specular Boost
+      if (params.waxSheen > 0) {
+        const sheen = params.waxSheen / 100;
+        for (let i = 0; i < len; i++) {
+          const o = i * 3;
+          const r = outRgb[o];
+          const g = outRgb[o + 1];
+          const b = outRgb[o + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (lum > 140) {
+            const boost = Math.pow((lum - 140) / 115, 2.2) * (sheen * 90);
+            outRgb[o] = Math.min(255, r + boost);
+            outRgb[o + 1] = Math.min(255, g + boost * 0.98);
+            outRgb[o + 2] = Math.min(255, b + boost * 0.95);
+          }
+        }
+      }
+
+      // 4. Void Shadow Crushing & Dark Ink Contours
+      applyVoidCrushAndContours(outRgb, w, h, params);
+
+      return outRgb;
     }
 
-    function syncSliders() {
-      for (let k in appState.params) {
-        const inp = document.getElementById(`param-${k}`);
-        const val = document.getElementById(`val-${k}`);
-        if (inp) inp.value = appState.params[k];
-        if (val) {
-          const suffix = (k === 'bright' || k === 'contrast') ? '%' : (k === 'driftAngle') ? '°' : '';
-          val.textContent = appState.params[k] + suffix;
+    // -------------------------------------------------------------------------
+    // Bilateral Edge-Preserving Porcelain Smoothing
+    // -------------------------------------------------------------------------
+    function applyBilateralPorcelainFilter(rgb, w, h, smoothVal, edgeVal) {
+      const radius = Math.max(1, Math.min(6, Math.round((smoothVal / 100) * 5)));
+      const spatialSigma = radius * 0.9;
+      const rangeSigma = Math.max(8, 120 - (edgeVal / 100) * 105);
+      const twoSpatialSigmaSq = 2 * spatialSigma * spatialSigma;
+      const twoRangeSigmaSq = 2 * rangeSigma * rangeSigma;
+
+      const kernelWeights = [];
+      for (let dy = -radius; dy <= radius; dy++) {
+        for (let dx = -radius; dx <= radius; dx++) {
+          const dsq = dx * dx + dy * dy;
+          if (dsq <= radius * radius) {
+            kernelWeights.push({ dx, dy, w: Math.exp(-dsq / twoSpatialSigmaSq) });
+          }
+        }
+      }
+
+      const temp = new Uint8ClampedArray(rgb.length);
+      temp.set(rgb);
+
+      const kLen = kernelWeights.length;
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          const cIdx = (row + x) * 3;
+          const cr = temp[cIdx];
+          const cg = temp[cIdx + 1];
+          const cb = temp[cIdx + 2];
+
+          let sumR = 0, sumG = 0, sumB = 0, sumW = 0;
+          for (let k = 0; k < kLen; k++) {
+            const item = kernelWeights[k];
+            let qx = x + item.dx;
+            let qy = y + item.dy;
+            if (qx < 0) qx = 0; else if (qx >= w) qx = w - 1;
+            if (qy < 0) qy = 0; else if (qy >= h) qy = h - 1;
+
+            const qIdx = (qy * w + qx) * 3;
+            const qr = temp[qIdx];
+            const qg = temp[qIdx + 1];
+            const qb = temp[qIdx + 2];
+
+            const diffR = cr - qr;
+            const diffG = cg - qg;
+            const diffB = cb - qb;
+            const colorDistSq = diffR * diffR + diffG * diffG + diffB * diffB;
+
+            const weight = item.w * Math.exp(-colorDistSq / twoRangeSigmaSq);
+            sumR += qr * weight;
+            sumG += qg * weight;
+            sumB += qb * weight;
+            sumW += weight;
+          }
+
+          if (sumW > 0.0001) {
+            rgb[cIdx] = sumR / sumW;
+            rgb[cIdx + 1] = sumG / sumW;
+            rgb[cIdx + 2] = sumB / sumW;
+          }
         }
       }
     }
 
-    function updateParam(k, val) {
-      appState.params[k] = parseFloat(val);
-      const span = document.getElementById(`val-${k}`);
-      if (span) {
-        const suffix = (k === 'bright' || k === 'contrast') ? '%' : (k === 'driftAngle') ? '°' : '';
-        span.textContent = val + suffix;
+    // -------------------------------------------------------------------------
+    // Void Black Shadow Crush, Dark Inking & Bone Pallor
+    // -------------------------------------------------------------------------
+    function applyVoidCrushAndContours(rgb, w, h, params) {
+      const len = w * h;
+      const voidThresh = (params.voidThresh / 100) * 140;
+      const blackCrush = (params.blackCrush / 100) * 110;
+      const pallor = params.pallor / 100;
+      const socket = (params.socket / 100) * 1.5;
+
+      // Single-pass luminance, pallor desaturation, and deep black drop-off
+      for (let i = 0; i < len; i++) {
+        const o = i * 3;
+        let r = rgb[o];
+        let g = rgb[o + 1];
+        let b = rgb[o + 2];
+
+        // 1. Bone Pallor (monochrome shift + cold tint)
+        if (pallor > 0) {
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          r = lerp(r, lum * 0.95, pallor);
+          g = lerp(g, lum * 0.98, pallor);
+          b = lerp(b, Math.min(255, lum * 1.05 + 4), pallor);
+        }
+
+        // 2. Void Threshold & Black Crush
+        const curLum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (curLum < voidThresh && voidThresh > 0.001) {
+          const t = curLum / voidThresh;
+          const curve = Math.pow(t, 2.4 + socket);
+          r *= curve;
+          g *= curve;
+          b *= curve;
+        }
+
+        if (blackCrush > 0 && curLum < blackCrush) {
+          const cut = Math.max(0, (curLum - blackCrush * 0.35) / (blackCrush * 0.65));
+          const f = Math.pow(Math.min(1, cut), 1.8);
+          r *= f;
+          g *= f;
+          b *= f;
+        }
+
+        rgb[o] = r;
+        rgb[o + 1] = g;
+        rgb[o + 2] = b;
       }
-      renderAll();
-    }
 
-    function setBrushMode(m) {
-      appState.brushMode = m;
-      document.querySelectorAll('.brush-mode-grid .tool-btn').forEach(b => {
-        b.setAttribute('aria-pressed', b.dataset.brush === m ? 'true' : 'false');
-      });
-      document.getElementById('label-brush-info').textContent = `Brush: ${m.toUpperCase()} (${appState.brushRadius}px)`;
-    }
-
-    function setBrushConfig(k, v) {
-      if (k === 'radius') appState.brushRadius = parseInt(v);
-      if (k === 'strength') appState.brushStrength = parseInt(v);
-      document.getElementById(`val-brush-${k}`).textContent = v + (k === 'radius' ? 'px' : '%');
-      document.getElementById('label-brush-info').textContent = `Brush: ${appState.brushMode.toUpperCase()} (${appState.brushRadius}px)`;
-    }
-
-    function setCompareMode(m) {
-      appState.compareMode = m;
-      document.querySelectorAll('.segmented-group .seg-btn').forEach(b => {
-        b.setAttribute('aria-pressed', b.id === `mode-${m}` ? 'true' : 'false');
-      });
-      document.getElementById('split-divider').style.display = (m === 'split') ? 'block' : 'none';
-      renderAll();
-    }
-
-    function toggleLockscreenOverlay() {
-      appState.lockscreenOverlay = !appState.lockscreenOverlay;
-      document.getElementById('lockscreen-overlay').classList.toggle('is-visible', appState.lockscreenOverlay);
-      document.getElementById('btn-lockscreen').setAttribute('aria-pressed', appState.lockscreenOverlay ? 'true' : 'false');
-    }
-
-    function handleImageUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          baseCanvas.width = stageCanvas.width = img.width;
-          baseCanvas.height = stageCanvas.height = img.height;
-          baseCtx.drawImage(img, 0, 0);
-          resetDisplacement();
-          document.getElementById('label-resolution').textContent = `${img.width} × ${img.height} px`;
-          renderAll();
-          setStatusBadge('Loaded Custom Portrait', 'ok');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function getCanvasPos(e) {
-      const r = stageCanvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (cx - r.left) * (stageCanvas.width / r.width),
-        y: (cy - r.top) * (stageCanvas.height / r.height)
-      };
-    }
-
-    function setupStageInteraction() {
-      const start = (e) => {
-        if (appState.compareMode === 'split' && isNearSplit(e)) {
-          isDraggingSplit = true;
-          return;
+      // Dark Contour Ink (Sobel-like laplacian valley detection)
+      if (params.contour > 5) {
+        const inkStrength = (params.contour / 100) * 0.82;
+        const lumMap = new Float32Array(len);
+        for (let i = 0; i < len; i++) {
+          const o = i * 3;
+          lumMap[i] = (0.299 * rgb[o] + 0.587 * rgb[o + 1] + 0.114 * rgb[o + 2]) / 255;
         }
-        isDrawing = true;
-        lastPos = getCanvasPos(e);
-      };
-      const end = () => { isDrawing = false; isDraggingSplit = false; lastPos = null; };
-      const move = (e) => {
-        if (isDraggingSplit) {
-          const r = stageCanvas.getBoundingClientRect();
-          const cx = e.touches ? e.touches[0].clientX : e.clientX;
-          appState.splitRatio = Math.max(0.05, Math.min(0.95, (cx - r.left) / r.width));
-          updateSplitPosition();
-          renderAll();
-          return;
+
+        for (let y = 1; y < h - 1; y++) {
+          const row = y * w;
+          for (let x = 1; x < w - 1; x++) {
+            const i = row + x;
+            const mc = lumMap[i];
+            const dx = lumMap[i + 1] - lumMap[i - 1];
+            const dy = lumMap[i + w] - lumMap[i - w];
+            const grad = Math.hypot(dx, dy);
+
+            // Detect valleys (edges in low-to-mid tone regions)
+            const lap = lumMap[i - 1] + lumMap[i + 1] + lumMap[i - w] + lumMap[i + w] - 4 * mc;
+            const valley = Math.max(0, lap);
+
+            const mask = Math.min(1, grad * 1.25 + valley * 4.2);
+            if (mask > 0.04) {
+              const shadowBias = 1.15 - mc * 0.45;
+              const darken = Math.max(0, 1 - mask * inkStrength * shadowBias);
+              const o = i * 3;
+              rgb[o] *= darken;
+              rgb[o + 1] *= darken;
+              rgb[o + 2] *= darken;
+            }
+          }
         }
-        if (!isDrawing) return;
-        if (e.cancelable) e.preventDefault();
-        const p = getCanvasPos(e);
-        applyBrush(lastPos, p);
-        lastPos = p;
-        renderAll();
-      };
+      }
+      ```javascript
+      // 5. Glitch & Analog Signal Artifacts (Datamosh Slice, Chromatic Shift, Scanlines, Grain)
+      const datamosh = params.datamosh / 100;
+      const chromPx = Math.round((params.chromatic / 100) * (w * 0.032));
+      const scanAmt = params.scanlines / 100;
+      const grainAmt = (params.grain / 100) * 58;
 
-      stageCanvas.addEventListener('mousedown', start);
-      window.addEventListener('mouseup', end);
-      stageCanvas.addEventListener('mousemove', move);
+      // Pseudo-random deterministic generator for slice offsets & grain
+      let randSeed = glitchSeed;
+      function fastRand() {
+        randSeed = (randSeed * 1664525 + 1013904223) >>> 0;
+        return (randSeed & 0x7fffffff) / 2147483648;
+      }
 
-      stageCanvas.addEventListener('touchstart', start, { passive: false });
-      window.addEventListener('touchend', end);
-      stageCanvas.addEventListener('touchmove', move, { passive: false });
+      // Generate horizontal slice bands for Datamosh jitter
+      let currentSliceShift = 0;
+      let inSliceBand = false;
+      let bandRemaining = 0;
+
+      const finalRgb = new Uint8ClampedArray(len * 3);
+
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+
+        // Datamosh horizontal slice offset
+        if (datamosh > 0) {
+          if (bandRemaining > 0) {
+            bandRemaining--;
+          } else {
+            inSliceBand = fastRand() < (datamosh * 0.28);
+            if (inSliceBand) {
+              bandRemaining = Math.floor(fastRand() * (h * 0.08 * datamosh) + 2);
+              currentSliceShift = Math.round((fastRand() - 0.5) * (w * 0.14 * datamosh));
+            } else {
+              currentSliceShift = 0;
+            }
+          }
+        }
+
+        const scanDim = scanAmt > 0 && (y % 3 === 0) ? (1 - scanAmt * 0.45) : 1.0;
+
+        for (let x = 0; x < w; x++) {
+          const idx = row + x;
+          const o = idx * 3;
+
+          let sx = x + currentSliceShift;
+          if (sx < 0) sx = 0; else if (sx >= w) sx = w - 1;
+
+          // Chromatic Aberration (R/B channel horizontal split)
+          let rSx = sx + chromPx;
+          let bSx = sx - chromPx;
+          if (rSx < 0) rSx = 0; else if (rSx >= w) rSx = w - 1;
+          if (bSx < 0) bSx = 0; else if (bSx >= w) bSx = w - 1;
+
+          let r = outRgb[(row + rSx) * 3];
+          let g = outRgb[(row + sx) * 3 + 1];
+          let b = outRgb[(row + bSx) * 3 + 2];
+
+          // CRT Scanline
+          r *= scanDim;
+          g *= scanDim;
+          b *= scanDim;
+
+          // Analog Sensor Grain
+          if (grainAmt > 0) {
+            const noise = (fastRand() - 0.5) * grainAmt;
+            r = Math.min(255, Math.max(0, r + noise));
+            g = Math.min(255, Math.max(0, g + noise * 0.95));
+            b = Math.min(255, Math.max(0, b + noise * 1.08));
+          }
+
+          finalRgb[o] = r;
+          finalRgb[o + 1] = g;
+          finalRgb[o + 2] = b;
+        }
+      }
+
+      return finalRgb;
     }
 
-    function isNearSplit(e) {
-      const r = stageCanvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const curX = r.left + r.width * appState.splitRatio;
-      return Math.abs(cx - curX) < 18;
-    }
+    // -------------------------------------------------------------------------
+    // Interactive Liquefy Canvas Brush Engine
+    // -------------------------------------------------------------------------
+    function applyStrokeToField(fieldX, fieldY, fw, fh, stroke) {
+      const scaleX = fw / workWidth;
+      const scaleY = fh / workHeight;
+      const cx = stroke.x * scaleX;
+      const cy = stroke.y * scaleY;
+      const radius = stroke.radius * Math.max(scaleX, scaleY);
+      const str = stroke.strength / 100;
 
-    function setupSplitDivider() {
-      const divider = document.getElementById('split-divider');
-      updateSplitPosition();
-    }
+      const minX = Math.max(0, Math.floor(cx - radius));
+      const maxX = Math.min(fw - 1, Math.ceil(cx + radius));
+      const minY = Math.max(0, Math.floor(cy - radius));
+      const maxY = Math.min(fh - 1, Math.ceil(cy + radius));
 
-    function updateSplitPosition() {
-      const divider = document.getElementById('split-divider');
-      divider.style.left = `${(appState.splitRatio * 100).toFixed(1)}%`;
-    }
-
-    function applyBrush(p0, p1) {
-      const w = stageCanvas.width;
-      const h = stageCanvas.height;
-      const rad = appState.brushRadius;
-      const str = (appState.brushStrength / 100);
-      const dx = (p1.x - p0.x) * str;
-      const dy = (p1.y - p0.y) * str;
-
-      const minX = Math.max(0, Math.floor(p1.x - rad));
-      const maxX = Math.min(w - 1, Math.ceil(p1.x + rad));
-      const minY = Math.max(0, Math.floor(p1.y - rad));
-      const maxY = Math.min(h - 1, Math.ceil(p1.y + rad));
+      const rSq = radius * radius;
+      const mode = stroke.mode;
+      const dx = (stroke.dx || 0) * scaleX * str * 1.25;
+      const dy = (stroke.dy || 0) * scaleY * str * 1.25;
 
       for (let y = minY; y <= maxY; y++) {
+        const row = y * fw;
         for (let x = minX; x <= maxX; x++) {
-          const d = Math.hypot(x - p1.x, y - p1.y);
-          if (d < rad) {
-            const f = Math.cos((d / rad) * (Math.PI / 2));
-            const i = y * w + x;
-            if (appState.brushMode === 'push') {
-              dispX[i] += dx * f;
-              dispY[i] += dy * f;
-            } else if (appState.brushMode === 'swirl') {
-              dispX[i] += -(y - p1.y) * 0.12 * f * str;
-              dispY[i] += (x - p1.x) * 0.12 * f * str;
-            } else if (appState.brushMode === 'pinch') {
-              dispX[i] += (p1.x - x) * 0.08 * f * str;
-              dispY[i] += (p1.y - y) * 0.08 * f * str;
-            } else if (appState.brushMode === 'restore') {
-              dispX[i] *= (1 - f * 0.3 * str);
-              dispY[i] *= (1 - f * 0.3 * str);
+          const dsq = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+          if (dsq < rSq) {
+            const dist = Math.sqrt(dsq);
+            const falloff = Math.cos((dist / radius) * (Math.PI / 2));
+            const factor = falloff * falloff;
+            const idx = row + x;
+
+            if (mode === 'pull') {
+              fieldX[idx] += dx * factor;
+              fieldY[idx] += dy * factor;
+            } else if (mode === 'drip') {
+              fieldY[idx] += Math.abs(dy || 14 * scaleY) * factor * 1.4;
+              fieldX[idx] += (Math.sin(y * 0.1) * 3) * factor;
+            } else if (mode === 'swirl') {
+              const ang = dist * 0.045 * str;
+              const sinA = Math.sin(ang) * factor;
+              const cosA = (Math.cos(ang) - 1) * factor;
+              const rx = x - cx;
+              const ry = y - cy;
+              fieldX[idx] += rx * cosA - ry * sinA;
+              fieldY[idx] += rx * sinA + ry * cosA;
+            } else if (mode === 'pinch') {
+              const pinchAmt = 0.35 * str * factor;
+              fieldX[idx] += (cx - x) * pinchAmt;
+              fieldY[idx] += (cy - y) * pinchAmt;
             }
           }
         }
       }
     }
 
-    function setStatusBadge(txt, type) {
-      const el = document.getElementById('badge-status');
-      if (el) el.textContent = txt;
+    function recomputeAllBrushStrokes() {
+      brushDispX.fill(0);
+      brushDispY.fill(0);
+      for (let i = 0; i < appState.strokes.length; i++) {
+        applyStrokeToField(brushDispX, brushDispY, workWidth, workHeight, appState.strokes[i]);
+      }
+      updateStrokeMetrics();
     }
 
-    // Main Image Processing Pipeline
-    function renderAll() {
-      const w = stageCanvas.width;
-      const h = stageCanvas.height;
-      const p = appState.params;
+    function addBrushStroke(stroke) {
+      if (appState.strokes.length >= MAX_STORED_STROKES) {
+        appState.strokes.shift();
+      }
+      appState.strokes.push(stroke);
+      applyStrokeToField(brushDispX, brushDispY, workWidth, workHeight, stroke);
+      updateStrokeMetrics();
+      scheduleRender();
+      queuePersistState();
+    }
 
-      // 1. Color Pre-pass
-      stageCtx.filter = `brightness(${p.bright}%) contrast(${p.contrast}%)`;
-      stageCtx.drawImage(baseCanvas, 0, 0);
-      stageCtx.filter = 'none';
+    function undoLastStroke() {
+      if (appState.strokes.length === 0) return;
+      appState.strokes.pop();
+      recomputeAllBrushStrokes();
+      scheduleRender();
+      queuePersistState();
+    }
 
-      const srcData = stageCtx.getImageData(0, 0, w, h);
-      const outData = stageCtx.createImageData(w, h);
-      const s = srcData.data;
-      const d = outData.data;
+    function clearAllStrokes() {
+      if (appState.strokes.length === 0) return;
+      appState.strokes = [];
+      recomputeAllBrushStrokes();
+      scheduleRender();
+      queuePersistState();
+    }
 
-      const splitCol = Math.round(w * appState.splitRatio);
-      const radDrift = (p.driftAngle * Math.PI) / 180;
-      const driftX = Math.cos(radDrift) * (p.melt * 0.3);
-      const driftY = Math.sin(radDrift) * (p.melt * 0.3);
-      const freq = (p.freq / 100) * 0.05;
-      const crushThresh = (p.blackCrush / 100) * 120;
-      const voidThresh = (p.voidThresh / 100) * 160;
-      const chroma = Math.round(p.chromatic * 0.35);
-      const mosh = p.datamosh;
+    function updateStrokeMetrics() {
+      const count = appState.strokes.length;
+      const el = document.getElementById('meta-stroke-count');
+      const undoBtn = document.getElementById('btn-undo-stroke');
+      const clearBtn = document.getElementById('btn-clear-strokes');
+      if (el) el.textContent = `Brush strokes: ${count}`;
+      if (undoBtn) undoBtn.disabled = count === 0;
+      if (clearBtn) clearBtn.disabled = count === 0;
+    }
 
-      // Slice jitter tables
-      let sliceOffset = 0;
+    // -------------------------------------------------------------------------
+    // Rendering Dispatcher & Viewport Compositing
+    // -------------------------------------------------------------------------
+    function scheduleRender() {
+      if (renderScheduled) return;
+      renderScheduled = true;
+      requestAnimationFrame(runRenderPipeline);
+    }
 
-      for (let y = 0; y < h; y++) {
-        const row = y * w;
-        if (mosh > 0 && (y % 16 === 0)) {
-          sliceOffset = (Math.random() - 0.5) * (mosh * 0.6);
+    function runRenderPipeline() {
+      renderScheduled = false;
+      if (!workSrcPixels) return;
+
+      const t0 = performance.now();
+      setStatusBadge('Processing…', 'working');
+
+      const outPixels = processDistortionPipeline(
+        workSrcPixels,
+        workWidth,
+        workHeight,
+        brushDispX,
+        brushDispY,
+        appState.params,
+        appState.driftPhase,
+        appState.glitchSeed
+      );
+
+      const outCanvas = document.getElementById('output-canvas');
+      if (!outCanvas) return;
+      outCanvas.width = workWidth;
+      outCanvas.height = workHeight;
+      const oCtx = outCanvas.getContext('2d');
+      if (!oCtx) return;
+
+      // Blit processed buffer into canvas
+      const imgData = oCtx.createImageData(workWidth, workHeight);
+      const d = imgData.data;
+      const len = workWidth * workHeight;
+      for (let i = 0; i < len; i++) {
+        const o = i * 4;
+        const s = i * 3;
+        d[o] = outPixels[s];
+        d[o + 1] = outPixels[s + 1];
+        d[o + 2] = outPixels[s + 2];
+        d[o + 3] = 255;
+      }
+      oCtx.putImageData(imgData, 0, 0);
+
+      // Peek original mode
+      if (isPeekingOriginal) {
+        oCtx.drawImage(workSourceCanvas, 0, 0);
+      }
+
+      // Update Split comparison view if active
+      if (appState.compareMode === 'split') {
+        const splitCanvas = document.getElementById('split-canvas');
+        if (splitCanvas) {
+          splitCanvas.width = workWidth;
+          splitCanvas.height = workHeight;
+          const sCtx = splitCanvas.getContext('2d');
+          if (sCtx) sCtx.drawImage(workSourceCanvas, 0, 0);
         }
+        updateSplitWipePosition();
+      }
 
-        const wave = Math.sin(y * freq) * (p.melt * 0.45);
-        const scanline = p.scanlines > 0 && (y % 4 < 2) ? (1 - (p.scanlines / 220)) : 1;
-
-        for (let x = 0; x < w; x++) {
-          const idx = (row + x) * 4;
-
-          // If in Split Wipe mode and left of split, show pure original
-          if (appState.compareMode === 'split' && x < splitCol) {
-            d[idx] = s[idx];
-            d[idx + 1] = s[idx + 1];
-            d[idx + 2] = s[idx + 2];
-            d[idx + 3] = 255;
-            continue;
-          }
-
-          const tx = Math.min(w - 1, Math.max(0, Math.round(x - (dispX[row + x] + wave + driftX + sliceOffset))));
-          const ty = Math.min(h - 1, Math.max(0, Math.round(y - (dispY[row + x] + driftY))));
-          const target = (ty * w + tx) * 4;
-
-          // Chromatic Aberration
-          const rx = Math.min(w - 1, Math.max(0, tx + chroma));
-          const bx = Math.min(w - 1, Math.max(0, tx - chroma));
-
-          let r = s[(ty * w + rx) * 4];
-          let g = s[target + 1];
-          let b = s[(ty * w + bx) * 4 + 2];
-
-          // Void Smear & Black Crush
-          let lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          if (lum < crushThresh) {
-            const factor = Math.pow(Math.max(0, lum / crushThresh), 2.2);
-            r *= factor;
-            g *= factor;
-            b *= factor;
-          } else if (lum < voidThresh && p.voidThresh > 0) {
-            // Analog shadow pull
-            const sm = Math.max(0, (lum - crushThresh) / (voidThresh - crushThresh));
-            r *= sm;
-            g *= sm;
-            b *= sm;
-          }
-
-          // Scanlines & Grain
-          r *= scanline;
-          g *= scanline;
-          b *= scanline;
-
-          if (p.grain > 0) {
-            const noise = (Math.random() - 0.5) * (p.grain * 0.7);
-            r = Math.min(255, Math.max(0, r + noise));
-            g = Math.min(255, Math.max(0, g + noise));
-            b = Math.min(255, Math.max(0, b + noise));
-          }
-
-          d[idx] = r;
-          d[idx + 1] = g;
-          d[idx + 2] = b;
-          d[idx + 3] = 255;
+      // Update Side-by-side view if active
+      if (appState.compareMode === 'side') {
+        const sideDist = document.getElementById('side-canvas-dist');
+        if (sideDist) {
+          sideDist.width = workWidth;
+          sideDist.height = workHeight;
+          const sdCtx = sideDist.getContext('2d');
+          if (sdCtx) sdCtx.putImageData(imgData, 0, 0);
         }
       }
 
-      stageCtx.putImageData(outData, 0, 0);
+      const t1 = performance.now();
+      const dt = Math.round(t1 - t0);
+      const renderEl = document.getElementById('meta-render-time');
+      if (renderEl) renderEl.textContent = `Render: ${dt} ms`;
+      setStatusBadge('Ready', 'ok');
     }
 
+    function setStatusBadge(text, state) {
+      const chip = document.getElementById('status-chip');
+      if (!chip) return;
+      chip.textContent = text;
+      chip.className = 'status-chip ' + (state || '');
+    }
+
+    // -------------------------------------------------------------------------
+    // Viewport Mode & Split Divider
+    // -------------------------------------------------------------------------
+    function setCompareMode(mode) {
+      appState.compareMode = mode;
+      const stage = document.getElementById('viewport-stage');
+      if (stage) stage.dataset.compare = mode;
+
+      document.querySelectorAll('.segmented-group .seg-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.id === `mode-${mode}` ? 'true' : 'false');
+      });
+
+      const splitLayer = document.getElementById('split-original-layer');
+      const splitDiv = document.getElementById('split-divider');
+      const origFrame = document.getElementById('original-frame');
+
+      if (splitLayer) splitLayer.style.display = mode === 'split' ? 'block' : 'none';
+      if (splitDiv) splitDiv.style.display = mode === 'split' ? 'block' : 'none';
+      if (origFrame) origFrame.style.display = mode === 'side' ? 'flex' : 'none';
+
+      scheduleRender();
+      queuePersistState();
+    }
+
+    function updateSplitWipePosition() {
+      const splitLayer = document.getElementById('split-original-layer');
+      const splitDiv = document.getElementById('split-divider');
+      if (!splitLayer || !splitDiv) return;
+
+      const pct = (appState.splitRatio * 100).toFixed(2);
+      splitDiv.style.left = `${pct}%`;
+      splitDiv.setAttribute('aria-valuenow', Math.round(appState.splitRatio * 100));
+      splitLayer.style.clipPath = `polygon(0 0, ${pct}% 0, ${pct}% 100%, 0 100%)`;
+    }
+
+    function toggleLockscreenOverlay() {
+      appState.lockscreenOverlay = !appState.lockscreenOverlay;
+      const overlay = document.getElementById('lockscreen-overlay');
+      const btn = document.getElementById('btn-lockscreen');
+      if (overlay) overlay.classList.toggle('is-visible', appState.lockscreenOverlay);
+      if (btn) btn.setAttribute('aria-pressed', appState.lockscreenOverlay ? 'true' : 'false');
+      queuePersistState();
+    }
+
+    function toggleLiveDrift() {
+      appState.liveDrift = !appState.liveDrift;
+      const btn = document.getElementById('btn-live-drift');
+      if (btn) {
+        btn.setAttribute('aria-pressed', appState.liveDrift ? 'true' : 'false');
+        btn.textContent = appState.liveDrift ? 'Active' : 'Off';
+      }
+
+      if (appState.liveDrift) {
+        function driftLoop() {
+          if (!appState.liveDrift) return;
+          appState.driftPhase += 0.045;
+          scheduleRender();
+          driftRafId = requestAnimationFrame(driftLoop);
+        }
+        driftRafId = requestAnimationFrame(driftLoop);
+      } else {
+        cancelAnimationFrame(driftRafId);
+      }
+    }
+
+    function reseedGlitch() {
+      appState.glitchSeed = (Math.random() * 999999) | 0;
+      scheduleRender();
+    }
+
+    // -------------------------------------------------------------------------
+    // Canvas User Interactions (Brush, Drag Drop, Split Wipe)
+    // -------------------------------------------------------------------------
+    function setupInteractiveCanvas() {
+      const outFrame = document.getElementById('output-frame');
+      const outCanvas = document.getElementById('output-canvas');
+      const splitDiv = document.getElementById('split-divider');
+      const brushCursor = document.getElementById('brush-cursor');
+
+      function getLocalCoords(e) {
+        const rect = outCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches.clientX : e.clientX;
+        const clientY = e.touches ? e.touches.clientY : e.clientY;
+        const normX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const normY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+        return {
+          x: normX * workWidth,
+          y: normY * workHeight,
+          clientX,
+          clientY
+        };
+      }
+
+      function updateBrushCursor(e) {
+        if (!brushCursor) return;
+        const rect = outCanvas.getBoundingClientRect();
+        const rad = (appState.brushRadius / workWidth) * rect.width;
+        brushCursor.style.width = `${rad * 2}px`;
+        brushCursor.style.height = `${rad * 2}px`;
+        brushCursor.style.left = `${e.clientX - rect.left}px`;
+        brushCursor.style.top = `${e.clientY - rect.top}px`;
+      }
+
+      outCanvas.addEventListener('mouseenter', () => {
+        if (brushCursor && appState.compareMode !== 'side') brushCursor.style.display = 'block';
+      });
+      outCanvas.addEventListener('mouseleave', () => {
+        if (brushCursor) brushCursor.style.display = 'none';
+        isBrushing = false;
+        lastBrushPos = null;
+      });
+
+      outCanvas.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isBrushing = true;
+        lastBrushPos = getLocalCoords(e);
+      });
+
+      window.addEventListener('mouseup', () => {
+        isBrushing = false;
+        isDraggingSplit = false;
+        lastBrushPos = null;
+      });
+
+      outCanvas.addEventListener('mousemove', (e) => {
+        updateBrushCursor(e);
+        if (!isBrushing || !lastBrushPos) return;
+
+        const pos = getLocalCoords(e);
+        const dx = pos.x - lastBrushPos.x;
+        const dy = pos.y - lastBrushPos.y;
+
+        if (Math.hypot(dx, dy) > 1.2 || appState.brushMode === 'drip') {
+          addBrushStroke({
+            mode: appState.brushMode,
+            x: pos.x,
+            y: pos.y,
+            dx: dx,
+            dy: dy,
+            radius: appState.brushRadius,
+            strength: appState.brushStrength
+          });
+          lastBrushPos = pos;
+        }
+      });
+
+      // Touch events for mobile screens & tablets
+      outCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isBrushing = true;
+          lastBrushPos = getLocalCoords(e);
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      outCanvas.addEventListener('touchmove', (e) => {
+        if (!isBrushing || !lastBrushPos || e.touches.length !== 1) return;
+        e.preventDefault();
+        const pos = getLocalCoords(e);
+        const dx = pos.x - lastBrushPos.x;
+        const dy = pos.y - lastBrushPos.y;
+
+        if (Math.hypot(dx, dy) > 1.5) {
+          addBrushStroke({
+            mode: appState.brushMode,
+            x: pos.x,
+            y: pos.y,
+            dx: dx,
+            dy: dy,
+            radius: appState.brushRadius,
+            strength: appState.brushStrength
+          });
+          lastBrushPos = pos;
+        }
+      }, { passive: false });
+
+      outCanvas.addEventListener('touchend', () => {
+        isBrushing = false;
+        lastBrushPos = null;
+      });
+
+      // Split Divider dragging
+      if (splitDiv) {
+        splitDiv.addEventListener('mousedown', (e) => {
+          isDraggingSplit = true;
+          e.preventDefault();
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDraggingSplit) return;
+          const rect = outCanvas.getBoundingClientRect();
+          const ratio = Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width));
+          appState.splitRatio = ratio;
+          updateSplitWipePosition();
+        });
+      }
+
+      // Drag & drop photo upload into canvas well
+      const dropZone = document.getElementById('drop-zone');
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach(name => {
+          dropZone.addEventListener(name, (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+          });
+        });
+        ['dragleave', 'drop'].forEach(name => {
+          dropZone.addEventListener(name, (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+          });
+        });
+        dropZone.addEventListener('drop', (e) => {
+          const files = e.dataTransfer ? e.dataTransfer.files : null;
+          if (files && files.length > 0) handleFileSelect(files);
+        });
+      }
+
+      // Spacebar Peek Original
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !e.repeat && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          isPeekingOriginal = true;
+          scheduleRender();
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') {
+          isPeekingOriginal = false;
+          scheduleRender();
+        }
+      });
+
+      const peekBtn = document.getElementById('btn-peek');
+      if (peekBtn) {
+        peekBtn.addEventListener('mousedown', () => { isPeekingOriginal = true; scheduleRender(); });
+        peekBtn.addEventListener('mouseup', () => { isPeekingOriginal = false; scheduleRender(); });
+        peekBtn.addEventListener('mouseleave', () => { isPeekingOriginal = false; scheduleRender(); });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Source Ingestion & Downsampling
+    // -------------------------------------------------------------------------
+    function loadSampleIntoSource(sampleId) {
+      appState.sampleId = sampleId;
+      appState.isCustomUpload = false;
+
+      document.querySelectorAll('.sample-chip').forEach(chip => {
+        chip.setAttribute('aria-pressed', chip.dataset.sample === sampleId ? 'true' : 'false');
+      });
+
+      renderSamplePortrait(fullSourceCanvas, sampleId, 900, 1200);
+
+      // Downsample for interactive 60fps manipulation
+      workWidth = 450;
+      workHeight = 600;
+      workSourceCanvas.width = workWidth;
+      workSourceCanvas.height = workHeight;
+      const wCtx = workSourceCanvas.getContext('2d');
+      if (wCtx) {
+        wCtx.drawImage(fullSourceCanvas, 0, 0, workWidth, workHeight);
+        workSrcPixels = new Uint8ClampedArray(wCtx.getImageData(0, 0, workWidth, workHeight).data);
+      }
+
+      brushDispX = new Float32Array(workWidth * workHeight);
+      brushDispY = new Float32Array(workWidth * workHeight);
+      recomputeAllBrushStrokes();
+
+      const origCanvas = document.getElementById('original-canvas');
+      if (origCanvas) {
+        origCanvas.width = workWidth;
+        origCanvas.height = workHeight;
+        const oCtx = origCanvas.getContext('2d');
+        if (oCtx) oCtx.drawImage(workSourceCanvas, 0, 0);
+      }
+
+      const resEl = document.getElementById('meta-resolution');
+      if (resEl) resEl.textContent = `${workWidth} × ${workHeight} px`;
+
+      scheduleRender();
+      queuePersistState();
+    }
+
+    function selectSample(sampleId) {
+      clearAllStrokes();
+      loadSampleIntoSource(sampleId);
+    }
+
+    function handleFileSelect(files) {
+      if (!files || files.length === 0) return;
+      const file = files;
+      if (!file.type.startsWith('image/')) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          appState.isCustomUpload = true;
+          document.querySelectorAll('.sample-chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+
+          // High-res master source
+          const scale = Math.min(1, EXPORT_MAX_DIM / Math.max(img.naturalWidth, img.naturalHeight));
+          fullSourceCanvas.width = Math.round(img.naturalWidth * scale);
+          fullSourceCanvas.height = Math.round(img.naturalHeight * scale);
+          const fCtx = fullSourceCanvas.getContext('2d');
+          if (fCtx) fCtx.drawImage(img, 0, 0, fullSourceCanvas.width, fullSourceCanvas.height);
+
+          // Work viewport buffer
+          const workScale = Math.min(1, WORK_MAX_DIM / Math.max(img.naturalWidth, img.naturalHeight));
+          workWidth = Math.round(img.naturalWidth * workScale);
+          workHeight = Math.round(img.naturalHeight * workScale);
+          workSourceCanvas.width = workWidth;
+          workSourceCanvas.height = workHeight;
+
+          const wCtx = workSourceCanvas.getContext('2d');
+          if (wCtx) {
+            wCtx.drawImage(img, 0, 0, workWidth, workHeight);
+            workSrcPixels = new Uint8ClampedArray(wCtx.getImageData(0, 0, workWidth, workHeight).data);
+          }
+
+          brushDispX = new Float32Array(workWidth * workHeight);
+          brushDispY = new Float32Array(workWidth * workHeight);
+          clearAllStrokes();
+
+          const origCanvas = document.getElementById('original-canvas');
+          if (origCanvas) {
+            origCanvas.width = workWidth;
+            origCanvas.height = workHeight;
+            const oCtx = origCanvas.getContext('2d');
+            if (oCtx) oCtx.drawImage(workSourceCanvas, 0, 0);
+          }
+
+          const resEl = document.getElementById('meta-resolution');
+          if (resEl) resEl.textContent = `${workWidth} × ${workHeight} px`;
+
+          scheduleRender();
+          queuePersistState();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // -------------------------------------------------------------------------
+    // High-Resolution Export
+    // -------------------------------------------------------------------------
     function exportHighResPortrait() {
-      const a = document.createElement('a');
-      a.download = `midnight-distortion-${appState.presetId}.png`;
-      a.href = stageCanvas.toDataURL('image/png');
-      a.click();
-      setStatusBadge('Exported High-Res PNG', 'ok');
+      const btn = document.getElementById('btn-export');
+      if (btn) btn.disabled = true;
+      setStatusBadge('Rendering high-res PNG…', 'notice');
+
+      setTimeout(function runExport() {
+        try {
+          const fw = fullSourceCanvas.width;
+          const fh = fullSourceCanvas.height;
+          const fctx = fullSourceCanvas.getContext('2d');
+          if (!fctx) return;
+
+          const fullSrcPixels = fctx.getImageData(0, 0, fw, fh).data;
+          let fullDispX = null;
+          let fullDispY = null;
+          if (appState.strokes.length > 0) {
+            fullDispX = new Float32Array(fw * fh);
+            fullDispY = new Float32Array(fw * fh);
+            for (let i = 0; i < appState.strokes.length; i++) {
+              applyStrokeToField(fullDispX, fullDispY, fw, fh, appState.strokes[i]);
+            }
+          }
+
+          const outPixels = processDistortionPipeline(
+            fullSrcPixels,
+            fw,
+            fh,
+            fullDispX,
+            fullDispY,
+            appState.params,
+            appState.driftPhase,
+            appState.glitchSeed
+          );
+
+          const exportCanvas = document.createElement('canvas');
+          exportCanvas.width = fw;
+          exportCanvas.height = fh;
+          const ectx = exportCanvas.getContext('2d');
+          if (!ectx) return;
+          ectx.putImageData(new ImageData(outPixels, fw, fh), 0, 0);
+
+          if (appState.lockscreenOverlay) {
+            ectx.save();
+            ectx.fillStyle = 'rgba(237, 243, 245, 0.9)';
+            ectx.textAlign = 'center';
+            ectx.font = `500 ${Math.round(fw * 0.032)}px "Plus Jakarta Sans", sans-serif`;
+            ectx.fillText('Tuesday, December 1', fw * 0.5, fh * 0.125);
+            ectx.font = `600 ${Math.round(fw * 0.125)}px "Instrument Sans", sans-serif`;
+            ectx.fillText('03:14', fw * 0.5, fh * 0.225);
+            ectx.restore();
+          }
+
+          const dataUrl = exportCanvas.toDataURL('image/png');
+          const base64 = dataUrl.split(',') || '';
+          const filename = `midnight-distortion-${appState.presetId}.png`;
+
+          if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+            window.notebookAppApi.triggerFileDownload({
+              content: base64,
+              contentType: 'image/png',
+              encoding: 'base64',
+              filename: filename
+            });
+          } else {
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          }
+
+          setStatusBadge(`Exported ${fw}×${fh} PNG`, 'ok');
+        } catch (err) {
+          console.error(err);
+          setStatusBadge('Export failed', 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }, 40);
+    }
+
+    // -------------------------------------------------------------------------
+    // UI Controls & Param Synchronizers
+    // -------------------------------------------------------------------------
+    function updateParam(key, val) {
+      appState.params[key] = parseFloat(val);
+      const label = document.getElementById(`val-${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`);
+      if (label) {
+        if (key === 'driftAngle') label.textContent = `${val}°`;
+        else if (key === 'freq') label.textContent = (parseFloat(val) / 10).toFixed(1);
+        else label.textContent = val;
+      }
+      scheduleRender();
+      queuePersistState();
+    }
+
+    function setBrushMode(mode) {
+      appState.brushMode = mode;
+      document.querySelectorAll('.brush-mode-grid .tool-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.brush === mode ? 'true' : 'false');
+      });
+      queuePersistState();
+    }
+
+    function setBrushConfig(key, val) {
+      if (key === 'radius') {
+        appState.brushRadius = parseInt(val, 10);
+        const l = document.getElementById('val-brush-radius');
+        if (l) l.textContent = `${val} px`;
+      } else if (key === 'strength') {
+        appState.brushStrength = parseInt(val, 10);
+        const l = document.getElementById('val-brush-strength');
+        if (l) l.textContent = `${val}%`;
+      }
+      queuePersistState();
+    }
+
+    function applyPreset(presetId) {
+      const p = PRESETS[presetId];
+      if (!p) return;
+
+      appState.presetId = presetId;
+      appState.params = Object.assign({}, p);
+
+      document.querySelectorAll('.preset-row .preset-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.preset === presetId ? 'true' : 'false');
+      });
+
+      syncSlidersToUI();
+      scheduleRender();
+      queuePersistState();
+    }
+
+    function syncSlidersToUI() {
+      for (const [key, val] of Object.entries(appState.params)) {
+        const idKey = key.replace(/([A-Z])/g, '-$1').toLowerCase();
+        const input = document.getElementById(`param-${idKey}`);
+        const label = document.getElementById(`val-${idKey}`);
+        if (input) input.value = val;
+        if (label) {
+          if (key === 'driftAngle') label.textContent = `${val}°`;
+          else if (key === 'freq') label.textContent = (val / 10).toFixed(1);
+          else label.textContent = val;
+        }
+      }
+
+      const br = document.getElementById('brush-radius');
+      const bs = document.getElementById('brush-strength');
+      if (br) br.value = appState.brushRadius;
+      if (bs) bs.value = appState.brushStrength;
+      const lbr = document.getElementById('val-brush-radius');
+      const lbs = document.getElementById('val-brush-strength');
+      if (lbr) lbr.textContent = `${appState.brushRadius} px`;
+      if (lbs) lbs.textContent = `${appState.brushStrength}%`;
+    }
+
+    // -------------------------------------------------------------------------
+    // Persistence Protocol
+    // -------------------------------------------------------------------------
+    function queuePersistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function persist() {
+        try {
+          await window.notebookAppApi.setAppState({
+            sampleId: appState.sampleId,
+            presetId: appState.presetId,
+            compareMode: appState.compareMode,
+            splitRatio: appState.splitRatio,
+            lockscreenOverlay: appState.lockscreenOverlay,
+            glitchSeed: appState.glitchSeed,
+            brushMode: appState.brushMode,
+            brushRadius: appState.brushRadius,
+            brushStrength: appState.brushStrength,
+            params: appState.params,
+            strokes: appState.strokes
+          });
+        } catch (e) {
+          console.warn('Persist failed', e);
+        }
+      }, 500);
+    }
+
+    function restoreState(saved) {
+      if (!saved) return;
+      if (typeof saved.presetId === 'string' && PRESETS[saved.presetId]) appState.presetId = saved.presetId;
+      if (typeof saved.compareMode === 'string') appState.compareMode = saved.compareMode;
+      if (typeof saved.splitRatio === 'number') appState.splitRatio = saved.splitRatio;
+      if (typeof saved.lockscreenOverlay === 'boolean') appState.lockscreenOverlay = saved.lockscreenOverlay;
+      if (typeof saved.glitchSeed === 'number') appState.glitchSeed = saved.glitchSeed;
+      if (typeof saved.brushMode === 'string') appState.brushMode = saved.brushMode;
+      if (typeof saved.brushRadius === 'number') appState.brushRadius = saved.brushRadius;
+      if (typeof saved.brushStrength === 'number') appState.brushStrength = saved.brushStrength;
+      if (saved.params && typeof saved.params === 'object') {
+        appState.params = Object.assign({}, PRESETS.midnight_melt, saved.params);
+      }
+      if (Array.isArray(saved.strokes)) {
+        appState.strokes = saved.strokes.slice(0, MAX_STORED_STROKES);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // App Initialization
+    // -------------------------------------------------------------------------
+    function renderSampleThumbnails() {
+      const ids = ['lockscreen', 'porcelain', 'vhs98', 'twinsignal'];
+      for (let i = 0; i < ids.length; i++) {
+        const thumb = document.getElementById(`thumb-${ids[i]}`);
+        if (thumb) renderSamplePortrait(thumb, ids[i], 52, 68);
+      }
+    }
+
+    async function initStudio() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      renderSampleThumbnails();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        } catch (_err) {
+          // Proceed with defaults
+        }
+      }
+
+      loadSampleIntoSource(appState.sampleId);
+      syncSlidersToUI();
+      setCompareMode(appState.compareMode);
+
+      const overlay = document.getElementById('lockscreen-overlay');
+      const lockBtn = document.getElementById('btn-lockscreen');
+      if (overlay) overlay.classList.toggle('is-visible', appState.lockscreenOverlay);
+      if (lockBtn) lockBtn.setAttribute('aria-pressed', appState.lockscreenOverlay ? 'true' : 'false');
+
+      setupInteractiveCanvas();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
     }
 
     document.addEventListener('DOMContentLoaded', initStudio);
